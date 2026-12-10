@@ -1318,3 +1318,127 @@ const FoodBridgeDB = (() => {
 window.FoodBridgeDB = FoodBridgeDB;
 
 console.log("FoodBridge 3.0 Database Ready!");
+/* ========================================
+   FoodBridge Final Presentation Update
+======================================== */
+
+(() => {
+    const db = window.FoodBridgeDB;
+
+    if (!db) return;
+
+    const demoFoods = [
+        {
+            id: 1,
+            name: "Freshly Baked Bread",
+            expiry: "2026-12-18T20:00:00+08:00",
+            allergens: ["Wheat", "Milk", "Eggs"],
+            storage: "Store in a cool, dry place."
+        },
+        {
+            id: 2,
+            name: "Assorted Pastries",
+            expiry: "2026-12-19T12:00:00+08:00",
+            allergens: ["Wheat", "Milk", "Eggs", "Nuts"],
+            storage: "Keep refrigerated."
+        },
+        {
+            id: 3,
+            name: "Traditional Bento",
+            expiry: "2026-12-18T19:00:00+08:00",
+            allergens: ["Soy", "Wheat", "Eggs"],
+            storage: "Keep refrigerated. Reheat thoroughly before serving."
+        },
+        {
+            id: 4,
+            name: "Butter Croissant",
+            expiry: "2026-12-19T18:00:00+08:00",
+            allergens: ["Wheat", "Milk", "Eggs"],
+            storage: "Store in a cool, dry place."
+        },
+        {
+            id: 5,
+            name: "Fruit Tart",
+            expiry: "2026-12-18T21:00:00+08:00",
+            allergens: ["Wheat", "Milk", "Eggs"],
+            storage: "Keep refrigerated."
+        },
+        {
+            id: 6,
+            name: "Chicken Rice Box",
+            expiry: "2026-12-18T20:00:00+08:00",
+            allergens: ["Soy", "Wheat"],
+            storage: "Keep refrigerated. Reheat thoroughly before serving."
+        },
+        {
+            id: 7,
+            name: "Vegetable Rice Box",
+            expiry: "2026-12-18T19:30:00+08:00",
+            allergens: ["Soy", "Sesame"],
+            storage: "Keep refrigerated."
+        },
+        {
+            id: 8,
+            name: "Mixed Vegetable Salad",
+            expiry: "2026-12-18T21:00:00+08:00",
+            allergens: ["Soy", "Sesame"],
+            storage: "Keep refrigerated. Serve chilled."
+        },
+        {
+            id: 9,
+            name: "Egg Sandwich",
+            expiry: "2026-12-18T20:30:00+08:00",
+            allergens: ["Wheat", "Eggs", "Milk"],
+            storage: "Keep refrigerated."
+        },
+        {
+            id: 10,
+            name: "Fruit Cup",
+            expiry: "2026-12-18T22:00:00+08:00",
+            allergens: [],
+            allergenInfo: "No listed allergens in sample recipe.",
+            storage: "Keep refrigerated. Serve chilled."
+        },
+        {
+            id: 11,
+            name: "Whole Wheat Bread",
+            expiry: "2026-12-20T18:00:00+08:00",
+            allergens: ["Wheat"],
+            storage: "Store in a cool, dry place."
+        },
+        {
+            id: 12,
+            name: "Chocolate Muffin",
+            expiry: "2026-12-21T18:00:00+08:00",
+            allergens: ["Wheat", "Milk", "Eggs", "Soy"],
+            storage: "Store in a cool, dry place."
+        }
+    ];
+
+    demoFoods.forEach(item => {
+        const food = db.getFood(item.id);
+
+        if (
+            !food ||
+            food.deleted ||
+            food.name !== item.name ||
+            food.demo !== true ||
+            food.presentationUpdated
+        ) {
+            return;
+        }
+
+        db.updateFood(item.id, {
+            expirationDate: new Date(item.expiry).toISOString(),
+            allergens: item.allergens,
+            allergenInfo:
+                item.allergenInfo ||
+                item.allergens.join(", "),
+            storage: item.storage,
+            source: food.store,
+            demo: true,
+            presentationUpdated: true
+        });
+    });
+
+})();
