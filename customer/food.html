@@ -2,29 +2,53 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Find Food | FoodBridge</title>
-
     <link rel="stylesheet" href="../style-v2.css">
 
     <style>
+        .shop-heading {
+            padding: 42px 0 28px;
+        }
+
+        .shop-heading h1 {
+            font-size: 44px;
+            margin-bottom: 10px;
+        }
+
+        .shop-heading p {
+            color: #687368;
+            font-size: 16px;
+        }
+
+        .shopping-area {
+            padding-bottom: 60px;
+        }
 
         .filter-bar {
-            grid-template-columns:
-                2fr 1fr 1fr 1fr 1fr;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 14px;
+            background: #ffffff;
+            border: 1px solid #e0e4dc;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 24px;
         }
 
         .filter-field label {
             display: block;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
-            color: var(--green);
+            color: #304832;
             margin-bottom: 8px;
+        }
+
+        .filter-field input,
+        .filter-field select {
+            width: 100%;
+            min-width: 0;
         }
 
         .results-toolbar {
@@ -32,48 +56,29 @@
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 25px;
+            gap: 12px;
+            margin-bottom: 20px;
         }
 
         .results-count {
-            color: var(--muted);
+            color: #687368;
             font-size: 15px;
         }
 
         .results-count strong {
-            color: var(--green);
-        }
-
-        .shopping-banner {
-            background: var(--green-light);
-            border-radius: 14px;
-            padding: 24px;
-            margin-bottom: 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .shopping-banner p {
-            margin-bottom: 0;
-            color: var(--muted);
-        }
-
-        .shopping-banner h3 {
-            margin-bottom: 8px;
-        }
-
-        .saving-note {
-            color: var(--green) !important;
-            font-weight: 600;
-            margin-bottom: 18px !important;
+            color: #304832;
         }
 
         .food-card {
             display: flex;
             flex-direction: column;
+            border-radius: 8px;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .food-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(48, 72, 50, .09);
         }
 
         .food-content {
@@ -82,8 +87,125 @@
             flex-direction: column;
         }
 
-        .food-content .food-actions {
+        .food-content h3 {
+            font-size: 22px;
+            margin: 12px 0 8px;
+        }
+
+        .food-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #687368;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        .line-icon {
+            width: 17px;
+            height: 17px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        .expiry-info {
+            padding: 12px 0;
+            margin-top: 10px;
+            border-top: 1px solid #e0e4dc;
+        }
+
+        .expiry-label {
+            display: block;
+            font-size: 12px;
+            color: #717970;
+            margin-bottom: 4px;
+        }
+
+        .expiry-date {
+            color: #304832;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .expiry-date.soon {
+            color: #a65c2c;
+        }
+
+        .expiry-date.unknown {
+            color: #717970;
+            font-weight: 400;
+        }
+
+        .safety-details {
+            border-top: 1px solid #e0e4dc;
+            border-bottom: 1px solid #e0e4dc;
+            padding: 12px 0;
+            margin-bottom: 16px;
+        }
+
+        .safety-details summary {
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #304832;
+        }
+
+        .safety-details summary:hover {
+            text-decoration: underline;
+        }
+
+        .safety-information {
+            padding-top: 12px;
+        }
+
+        .safety-row {
+            margin-bottom: 12px;
+        }
+
+        .safety-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .safety-row strong {
+            display: block;
+            font-size: 13px;
+            color: #304832;
+            margin-bottom: 4px;
+        }
+
+        .safety-row p {
+            color: #687368;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .demo-note {
+            font-size: 12px;
+            color: #717970;
+            margin-top: 12px;
+        }
+
+        .saving-note {
+            font-size: 14px;
+            color: #304832;
+            margin: 8px 0 16px;
+        }
+
+        .food-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             margin-top: auto;
+        }
+
+        .food-actions .btn {
+            flex: 1;
         }
 
         .quantity-select {
@@ -91,47 +213,83 @@
             flex-shrink: 0;
         }
 
-        .food-actions {
-            align-items: center;
+        .favorite-btn {
+            font-size: 25px;
+            line-height: 1;
         }
 
-        .filter-hint {
-            font-size: 13px;
-            color: var(--muted);
-            margin-bottom: 15px;
+        .empty-results {
+            grid-column: 1 / -1;
+            background: #ffffff;
+            border: 1px solid #e0e4dc;
+            border-radius: 8px;
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+        .empty-results h3 {
+            margin-bottom: 10px;
+        }
+
+        .empty-results p {
+            color: #717970;
+            margin-bottom: 18px;
+        }
+
+        .shopping-note {
+            margin-top: 30px;
+            padding: 18px 20px;
+            border-left: 3px solid #879b7d;
+            background: #eef1e9;
+            font-size: 14px;
+            color: #52634f;
+            line-height: 1.7;
+        }
+
+        .cart-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
 
         @media (max-width: 1050px) {
-
             .filter-bar {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
+            .filter-field:first-child {
+                grid-column: 1 / -1;
+            }
         }
 
-        @media (max-width: 760px) {
+        @media (max-width: 600px) {
+            .shop-heading {
+                padding: 28px 0 20px;
+            }
+
+            .shop-heading h1 {
+                font-size: 34px;
+            }
 
             .filter-bar {
-                grid-template-columns: 1fr;
+                padding: 14px;
+                gap: 12px;
             }
 
-            .shopping-banner {
-                flex-direction: column;
-                align-items: flex-start;
+            .filter-field label {
+                font-size: 13px;
             }
 
+            .food-content h3 {
+                font-size: 20px;
+            }
         }
-
     </style>
-
 </head>
 
 <body>
 
-    <!-- Customer Navigation -->
-
     <header class="site-header">
-
         <div class="container navbar">
 
             <a href="../index.html" class="logo">
@@ -139,316 +297,144 @@
             </a>
 
             <nav aria-label="Customer navigation">
-
                 <ul class="nav-links">
-
-                    <li>
-                        <a href="index.html">Home</a>
-                    </li>
-
-                    <li>
-                        <a href="food.html" class="active">
-                            Find Food
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="favorites.html">
-                            Favorites
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="orders.html">
-                            My Orders
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="calculator.html">
-                            Savings Calculator
-                        </a>
-                    </li>
-
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="food.html" class="active">Find Food</a></li>
+                    <li><a href="favorites.html">Favorites</a></li>
+                    <li><a href="orders.html">My Orders</a></li>
+                    <li><a href="calculator.html">Savings Calculator</a></li>
                 </ul>
-
             </nav>
 
             <div class="nav-actions">
+                <a href="cart.html" class="btn btn-primary btn-small cart-link">
 
-                <a href="cart.html"
-                   class="btn btn-primary btn-small">
+                    <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 3h2l3 12h11l3-9H6"/>
+                        <circle cx="9" cy="20" r="1"/>
+                        <circle cx="19" cy="20" r="1"/>
+                    </svg>
 
-                    🛒 Cart
-
-                    <span class="cart-count"
-                          id="cartCount">0</span>
+                    Cart
+                    <span class="cart-count" id="cartCount">0</span>
 
                 </a>
-
             </div>
 
         </div>
-
     </header>
-
 
     <main>
 
-        <!-- Page Heading -->
-
-        <section class="page-header">
-
+        <section class="shop-heading">
             <div class="container">
 
-                <div class="eyebrow">
-                    Discover Local Surplus Food
-                </div>
-
-                <h1>Find Your Next Meal</h1>
+                <h1>Find Food</h1>
 
                 <p>
-                    Delicious food, affordable prices,
-                    and a more sustainable future.
-                    Discover available surplus meals
-                    from local businesses.
+                    Browse surplus food from local stores
+                    at around 70% off the original price.
                 </p>
 
             </div>
-
         </section>
 
-
-        <!-- Shopping Area -->
-
-        <section class="container"
-                 style="padding-bottom: 80px;">
-
-            <!-- Promotional Banner -->
-
-            <div class="shopping-banner">
-
-                <div>
-
-                    <h3>Good Food. Better Prices.</h3>
-
-                    <p>
-                        Enjoy surplus food at around 70% off
-                        and help reduce unnecessary food waste.
-                    </p>
-
-                </div>
-
-                <a href="calculator.html"
-                   class="btn btn-outline">
-
-                    Calculate Your Savings →
-
-                </a>
-
-            </div>
-
-
-            <!-- Search and Filters -->
+        <section class="container shopping-area">
 
             <div class="filter-bar">
 
-                <!-- Keyword Search -->
-
                 <div class="filter-field">
 
-                    <label for="searchInput">
-                        Search
-                    </label>
+                    <label for="searchInput">Search</label>
 
-                    <input type="search"
-                           id="searchInput"
-                           placeholder="Food or store name...">
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Food or store name...">
 
                 </div>
 
-
-                <!-- Region Filter -->
-
                 <div class="filter-field">
 
-                    <label for="regionFilter">
-                        Location
-                    </label>
+                    <label for="regionFilter">Location</label>
 
                     <select id="regionFilter">
-
-                        <option value="">
-                            All Locations
-                        </option>
-
+                        <option value="">All Locations</option>
                     </select>
 
                 </div>
 
-
-                <!-- Category Filter -->
-
                 <div class="filter-field">
 
-                    <label for="categoryFilter">
-                        Category
-                    </label>
+                    <label for="categoryFilter">Category</label>
 
                     <select id="categoryFilter">
-
-                        <option value="">
-                            All Categories
-                        </option>
-
+                        <option value="">All Categories</option>
                     </select>
 
                 </div>
 
-
-                <!-- Price Filter -->
-
                 <div class="filter-field">
 
-                    <label for="priceFilter">
-                        Maximum Price
-                    </label>
+                    <label for="priceFilter">Maximum Price</label>
 
                     <select id="priceFilter">
-
-                        <option value="">
-                            Any Price
-                        </option>
-
-                        <option value="20">
-                            NT$20 or less
-                        </option>
-
-                        <option value="30">
-                            NT$30 or less
-                        </option>
-
-                        <option value="50">
-                            NT$50 or less
-                        </option>
-
-                        <option value="100">
-                            NT$100 or less
-                        </option>
-
+                        <option value="">Any Price</option>
+                        <option value="20">NT$20 or less</option>
+                        <option value="30">NT$30 or less</option>
+                        <option value="50">NT$50 or less</option>
+                        <option value="100">NT$100 or less</option>
                     </select>
 
                 </div>
 
-
-                <!-- Sort -->
-
                 <div class="filter-field">
 
-                    <label for="sortFilter">
-                        Sort By
-                    </label>
+                    <label for="sortFilter">Sort By</label>
 
                     <select id="sortFilter">
-
-                        <option value="default">
-                            Recommended
-                        </option>
-
-                        <option value="price-low">
-                            Price: Low to High
-                        </option>
-
-                        <option value="price-high">
-                            Price: High to Low
-                        </option>
-
-                        <option value="discount">
-                            Highest Discount
-                        </option>
-
-                        <option value="stock">
-                            Most Available
-                        </option>
-
-                        <option value="newest">
-                            Newest Listings
-                        </option>
-
+                        <option value="default">Recommended</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="expiry">Earliest Expiration</option>
+                        <option value="discount">Highest Discount</option>
+                        <option value="stock">Most Available</option>
+                        <option value="newest">Newest Listings</option>
                     </select>
 
                 </div>
 
             </div>
-
-
-            <!-- Results Toolbar -->
 
             <div class="results-toolbar">
 
                 <div class="results-count"
                      id="resultsCount"
                      aria-live="polite">
-
-                    Loading available food...
-
+                    Loading food...
                 </div>
 
-                <button type="button"
-                        class="btn btn-outline btn-small"
-                        id="resetFilters">
-
-                    Clear All Filters
-
+                <button
+                    type="button"
+                    class="btn btn-outline btn-small"
+                    id="resetFilters">
+                    Clear Filters
                 </button>
 
             </div>
 
-            <p class="filter-hint">
-                Availability is updated based on
-                the current demonstration inventory.
-            </p>
+            <div class="food-grid" id="foodList"></div>
 
+            <div class="shopping-note">
 
-            <!-- Food Listings -->
+                <strong>Before placing an order</strong>
 
-            <div class="food-grid" id="foodList">
-
-                <!-- Generated by JavaScript -->
-
-            </div>
-
-        </section>
-
-
-        <!-- Sustainability Reminder -->
-
-        <section class="section section-green">
-
-            <div class="container center">
-
-                <div class="section-heading center">
-
-                    <div class="eyebrow">
-                        Shop Responsibly
-                    </div>
-
-                    <h2>Every Meal Makes a Difference.</h2>
-
-                    <p>
-                        By choosing surplus food,
-                        you can save money, support local
-                        businesses, and help reduce food waste.
-                    </p>
-
-                </div>
-
-                <a href="../index.html#sdgs"
-                   class="btn btn-primary">
-
-                    Explore Our Sustainability Goals
-
-                </a>
+                <p style="margin: 6px 0 0;">
+                    Please check the expiration date, pickup time,
+                    allergen information and storage instructions.
+                    Contact the merchant if any information is unclear.
+                    All sample listings are for demonstration purposes only.
+                </p>
 
             </div>
 
@@ -456,11 +442,7 @@
 
     </main>
 
-
-    <!-- Footer -->
-
     <footer class="site-footer">
-
         <div class="container">
 
             <div class="footer-grid">
@@ -472,13 +454,7 @@
                     </a>
 
                     <p style="margin-top: 15px;">
-                        Reducing waste, feeding hope.
-                    </p>
-
-                    <p>
-                        Affordable food.
-                        Responsible choices.
-                        A sustainable future.
+                        Affordable food. Less waste.
                     </p>
 
                 </div>
@@ -488,21 +464,12 @@
                     <h3>Customer Portal</h3>
 
                     <div class="footer-links">
-
                         <a href="index.html">Customer Home</a>
-
                         <a href="food.html">Find Food</a>
-
                         <a href="favorites.html">Favorites</a>
-
                         <a href="cart.html">Shopping Cart</a>
-
                         <a href="orders.html">My Orders</a>
-
-                        <a href="calculator.html">
-                            Savings Calculator
-                        </a>
-
+                        <a href="calculator.html">Savings Calculator</a>
                     </div>
 
                 </div>
@@ -512,23 +479,10 @@
                     <h3>FoodBridge</h3>
 
                     <div class="footer-links">
-
-                        <a href="../index.html">
-                            Main Website
-                        </a>
-
-                        <a href="../index.html#about">
-                            About Us
-                        </a>
-
-                        <a href="../index.html#sdgs">
-                            Our SDGs
-                        </a>
-
-                        <a href="../merchant/index.html">
-                            Switch to Merchant Portal
-                        </a>
-
+                        <a href="../index.html">Main Website</a>
+                        <a href="../index.html#about">About Us</a>
+                        <a href="../index.html#sdgs">Our SDGs</a>
+                        <a href="../merchant/index.html">Merchant Portal</a>
                     </div>
 
                 </div>
@@ -536,56 +490,50 @@
             </div>
 
             <div class="footer-bottom">
-
-                <p>© 2026 FoodBridge.</p>
-
-                <p>
-                    Educational demonstration project.
-                    No real payments or transactions
-                    are processed.
-                </p>
-
+                <p>&copy; 2026 FoodBridge.</p>
+                <p>Educational demonstration project. No real transactions.</p>
             </div>
 
         </div>
-
     </footer>
 
-
-    <!-- Shared Database -->
-
     <script src="../database.js"></script>
-
-
-    <!-- Food Search and Shopping Functions -->
 
     <script>
 
         const db = window.FoodBridgeDB;
 
-        const searchInput =
-            document.getElementById("searchInput");
+        const searchInput = document.getElementById("searchInput");
+        const regionFilter = document.getElementById("regionFilter");
+        const categoryFilter = document.getElementById("categoryFilter");
+        const priceFilter = document.getElementById("priceFilter");
+        const sortFilter = document.getElementById("sortFilter");
+        const foodList = document.getElementById("foodList");
 
-        const regionFilter =
-            document.getElementById("regionFilter");
+        const icons = {
 
-        const categoryFilter =
-            document.getElementById("categoryFilter");
+            store: `
+                <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 9h18l-2-6H5z"/>
+                    <path d="M5 9v12h14V9M9 21v-7h6v7"/>
+                </svg>
+            `,
 
-        const priceFilter =
-            document.getElementById("priceFilter");
+            location: `
+                <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/>
+                    <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+            `,
 
-        const sortFilter =
-            document.getElementById("sortFilter");
+            clock: `
+                <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l4 2"/>
+                </svg>
+            `
 
-        const foodList =
-            document.getElementById("foodList");
-
-        const resultsCount =
-            document.getElementById("resultsCount");
-
-
-        // Utility Functions
+        };
 
         function escapeHTML(value) {
 
@@ -604,40 +552,148 @@
 
         function formatMoney(value) {
 
-            return "NT$" +
-                Number(value).toLocaleString("en-US");
+            return "NT$" + Number(value).toLocaleString("en-US");
 
         }
 
         function getImagePath(image) {
 
-            const value =
-                String(image || "bakery.jpg");
+            const value = String(image || "bakery.jpg");
 
             if (/^https?:\/\//i.test(value)) {
-
                 return value;
-
             }
 
-            if (
-                /^data:image\/(png|jpeg|webp|gif);base64,/i
-                    .test(value)
-            ) {
-
+            if (/^data:image\/(png|jpeg|webp|gif);base64,/i.test(value)) {
                 return value;
-
             }
 
             return "../" + value.replace(/^\/+/, "");
 
         }
 
-        function getDiscount(food) {
+        function getExpiryTime(food) {
 
-            if (food.originalPrice <= 0) {
-                return 0;
+            const time = Date.parse(food.expirationDate);
+
+            return Number.isFinite(time)
+                ? time
+                : Infinity;
+
+        }
+
+        function formatExpiration(value) {
+
+            if (!value) {
+                return "Not provided";
             }
+
+            const date = new Date(value);
+
+            if (Number.isNaN(date.getTime())) {
+                return "Not provided";
+            }
+
+            return new Intl.DateTimeFormat("en-GB", {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: false,
+                timeZone: "Asia/Taipei"
+            }).format(date) + " (Taiwan time)";
+
+        }
+
+        function getExpiryClass(food) {
+
+            const expiry = getExpiryTime(food);
+
+            if (!Number.isFinite(expiry)) {
+                return "unknown";
+            }
+
+            const hoursRemaining =
+                (expiry - Date.now()) / 3600000;
+
+            return hoursRemaining <= 24
+                ? "soon"
+                : "";
+
+        }
+
+        function getAllergenInformation(food) {
+
+            const allergens = Array.isArray(food.allergens)
+                ? food.allergens.filter(Boolean)
+                : [];
+
+            const note = String(food.allergenInfo || "").trim();
+
+            if (allergens.length > 0) {
+
+                return allergens.join(", ") +
+                    (note ? ". " + note : "");
+
+            }
+
+            return note || "Not verified - ask the merchant";
+
+        }
+
+        function updateCartCount() {
+
+            document.getElementById("cartCount").textContent =
+                db.getCartTotals().quantity;
+
+        }
+
+        function populateFilter(select, values, label) {
+
+            const previous = select.value;
+
+            select.innerHTML =
+                `<option value="">${escapeHTML(label)}</option>` +
+                values.map(value => `
+                    <option value="${escapeHTML(value)}">
+                        ${escapeHTML(value)}
+                    </option>
+                `).join("");
+
+            if (values.includes(previous)) {
+                select.value = previous;
+            }
+
+        }
+
+        function updateFilterOptions() {
+
+            const foods = db.getAvailableFoods();
+
+            const regions = [...new Set(
+                foods.map(food => food.region).filter(Boolean)
+            )].sort();
+
+            const categories = [...new Set(
+                foods.map(food => food.category).filter(Boolean)
+            )].sort();
+
+            populateFilter(
+                regionFilter,
+                regions,
+                "All Locations"
+            );
+
+            populateFilter(
+                categoryFilter,
+                categories,
+                "All Categories"
+            );
+
+        }
+
+        function getDiscount(food) {
 
             return Math.round(
                 (1 - food.price / food.originalPrice) * 100
@@ -645,336 +701,148 @@
 
         }
 
+        function getFilteredFoods() {
 
-        // Cart Counter
-
-        function updateCartCount() {
-
-            document.getElementById(
-                "cartCount"
-            ).textContent =
-                db.getCartTotals().quantity;
-
-        }
-
-
-        // Dynamic Filter Options
-
-        function updateFilterOptions() {
-
-            const foods = db.getFoods().filter(
-                food => food.active
-            );
-
-            const selectedRegion =
-                regionFilter.value;
-
-            const selectedCategory =
-                categoryFilter.value;
-
-            const regions = [
-                ...new Set(
-                    foods.map(food => food.region)
-                        .filter(Boolean)
-                )
-            ].sort();
-
-            const categories = [
-                ...new Set(
-                    foods.map(food => food.category)
-                        .filter(Boolean)
-                )
-            ].sort();
-
-
-            regionFilter.innerHTML = `
-                <option value="">
-                    All Locations
-                </option>
-            `;
-
-            regions.forEach(region => {
-
-                const option =
-                    document.createElement("option");
-
-                option.value = region;
-
-                option.textContent = region;
-
-                regionFilter.appendChild(option);
-
-            });
-
-
-            categoryFilter.innerHTML = `
-                <option value="">
-                    All Categories
-                </option>
-            `;
-
-            categories.forEach(category => {
-
-                const option =
-                    document.createElement("option");
-
-                option.value = category;
-
-                option.textContent = category;
-
-                categoryFilter.appendChild(option);
-
-            });
-
-
-            if (regions.includes(selectedRegion)) {
-
-                regionFilter.value = selectedRegion;
-
-            }
-
-            if (categories.includes(selectedCategory)) {
-
-                categoryFilter.value = selectedCategory;
-
-            }
-
-        }
-
-
-        // Search and Filter Foods
-
-        function filterFoods() {
+            let foods = db.getAvailableFoods();
 
             const keyword =
                 searchInput.value.trim().toLowerCase();
 
-            const region =
-                regionFilter.value;
+            const region = regionFilter.value;
+            const category = categoryFilter.value;
+            const maximumPrice = priceFilter.value;
+            const sort = sortFilter.value;
 
-            const category =
-                categoryFilter.value;
+            foods = foods.filter(food => {
 
-            const maxPrice =
-                priceFilter.value;
+                const searchableText = [
+                    food.name,
+                    food.store,
+                    food.region,
+                    food.category,
+                    food.source
+                ].join(" ").toLowerCase();
 
-            const sort =
-                sortFilter.value;
-
-
-            let foods = db.getAvailableFoods();
-
-
-            // Keyword Search
-
-            if (keyword) {
-
-                foods = foods.filter(food => {
-
-                    const searchableText = [
-
-                        food.name,
-                        food.store,
-                        food.region,
-                        food.category
-
-                    ].join(" ").toLowerCase();
-
-                    return searchableText.includes(keyword);
-
-                });
-
-            }
-
-
-            // Region Filter
-
-            if (region) {
-
-                foods = foods.filter(
-                    food => food.region === region
+                return (
+                    (!keyword || searchableText.includes(keyword)) &&
+                    (!region || food.region === region) &&
+                    (!category || food.category === category) &&
+                    (!maximumPrice || food.price <= Number(maximumPrice))
                 );
 
-            }
-
-
-            // Category Filter
-
-            if (category) {
-
-                foods = foods.filter(
-                    food => food.category === category
-                );
-
-            }
-
-
-            // Maximum Price Filter
-
-            if (maxPrice) {
-
-                foods = foods.filter(
-                    food => food.price <= Number(maxPrice)
-                );
-
-            }
-
-
-            // Sorting
+            });
 
             switch (sort) {
 
                 case "price-low":
-
-                    foods.sort(
-                        (a, b) => a.price - b.price
-                    );
-
+                    foods.sort((a, b) => a.price - b.price);
                     break;
-
 
                 case "price-high":
-
-                    foods.sort(
-                        (a, b) => b.price - a.price
-                    );
-
+                    foods.sort((a, b) => b.price - a.price);
                     break;
 
+                case "expiry":
+                    foods.sort((a, b) => {
+                        const first = getExpiryTime(a);
+                        const second = getExpiryTime(b);
+
+                        if (first === second) return 0;
+
+                        return first < second ? -1 : 1;
+                    });
+                    break;
 
                 case "discount":
-
-                    foods.sort(
-                        (a, b) =>
-                            getDiscount(b) - getDiscount(a)
+                    foods.sort((a, b) =>
+                        getDiscount(b) - getDiscount(a)
                     );
-
                     break;
-
 
                 case "stock":
-
-                    foods.sort(
-                        (a, b) => b.stock - a.stock
-                    );
-
+                    foods.sort((a, b) => b.stock - a.stock);
                     break;
-
 
                 case "newest":
-
-                    foods.sort(
-                        (a, b) => b.id - a.id
-                    );
-
+                    foods.sort((a, b) => b.id - a.id);
                     break;
-
-
-                default:
-
-                    foods.sort(
-                        (a, b) => a.id - b.id
-                    );
 
             }
 
-            displayFoods(foods);
+            return foods;
 
         }
 
+        function renderFoods() {
 
-        // Render Food Cards
+            const foods = getFilteredFoods();
+            const cart = db.getCart();
 
-        function displayFoods(foods) {
-
-            resultsCount.innerHTML = `
-                Showing <strong>${foods.length}</strong>
-                ${foods.length === 1
-                    ? "food listing"
-                    : "food listings"}
-            `;
-
+            document.getElementById("resultsCount").innerHTML =
+                `<strong>${foods.length}</strong> ${
+                    foods.length === 1 ? "item" : "items"
+                } available`;
 
             if (foods.length === 0) {
 
                 foodList.innerHTML = `
+                    <div class="empty-results">
 
-                    <div class="empty-state">
-
-                        <div class="empty-icon">
-                            🔍
-                        </div>
-
-                        <h3>No Matching Food Found</h3>
+                        <h3>No food found</h3>
 
                         <p>
-                            Try another keyword or change
-                            your search filters.
+                            Try changing your filters or check again
+                            when new food becomes available.
                         </p>
 
                         <button
-                            type="button"
-                            class="btn btn-primary"
-                            onclick="clearFilters()">
-
+                            class="btn btn-outline"
+                            onclick="resetFilters()">
                             Clear Filters
-
                         </button>
 
                     </div>
-
                 `;
 
                 return;
 
             }
 
-
-            const cart = db.getCart();
-
-
             foodList.innerHTML = foods.map(food => {
 
-                const favorite =
-                    db.isFavorite(food.id);
+                const id = Number(food.id);
 
-                const cartItem = cart.find(
-                    item => item.foodId === food.id
+                const favorite = db.isFavorite(id);
+
+                const cartQuantity = cart
+                    .filter(item =>
+                        Number(item.foodId ?? item.id) === id
+                    )
+                    .reduce((sum, item) =>
+                        sum + Number(item.quantity || 0), 0
+                    );
+
+                const availableQuantity = Math.max(
+                    0,
+                    Number(food.stock) - cartQuantity
                 );
 
-                const inCart =
-                    cartItem ? cartItem.quantity : 0;
+                const maximumQuantity = Math.min(
+                    availableQuantity,
+                    20
+                );
 
-                const remaining =
-                    Math.max(0, food.stock - inCart);
-
-                const discount =
-                    getDiscount(food);
+                const quantityOptions = Array.from(
+                    { length: maximumQuantity },
+                    (_, index) => `
+                        <option value="${index + 1}">
+                            ${index + 1}
+                        </option>
+                    `
+                ).join("");
 
                 const savings =
                     food.originalPrice - food.price;
-
-
-                const quantityOptions = Array.from(
-
-                    {
-                        length: Math.min(remaining, 20)
-                    },
-
-                    (_, index) => {
-
-                        const quantity = index + 1;
-
-                        return `
-                            <option value="${quantity}">
-                                ${quantity}
-                            </option>
-                        `;
-
-                    }
-
-                ).join("");
-
 
                 return `
 
@@ -983,23 +851,16 @@
                         <div class="food-image">
 
                             <img
-                                src="${escapeHTML(
-                                    getImagePath(food.image)
-                                )}"
+                                src="${escapeHTML(getImagePath(food.image))}"
                                 alt="${escapeHTML(food.name)}"
                                 loading="lazy">
 
                             <button
                                 type="button"
-                                class="favorite-btn
-                                    ${favorite ? "active" : ""}"
-                                aria-label="${favorite
-                                    ? "Remove from favorites"
-                                    : "Add to favorites"}"
+                                class="favorite-btn ${favorite ? "active" : ""}"
+                                aria-label="${favorite ? "Remove from favorites" : "Add to favorites"}"
                                 aria-pressed="${favorite}"
-                                onclick="toggleFavorite(
-                                    ${Number(food.id)}
-                                )">
+                                onclick="toggleFavorite(${id})">
 
                                 ${favorite ? "♥" : "♡"}
 
@@ -1007,121 +868,152 @@
 
                         </div>
 
-
                         <div class="food-content">
 
-                            <span class="stock"
-                                  style="align-self: flex-start;">
-
-                                ${food.stock} available
-
+                            <span class="stock">
+                                ${escapeHTML(food.stock)} available
                             </span>
 
+                            <h3>${escapeHTML(food.name)}</h3>
 
-                            <h3>
-                                ${escapeHTML(food.name)}
-                            </h3>
+                            <div class="food-meta">
 
+                                ${icons.store}
+                                ${escapeHTML(food.store)}
 
-                            <p>
-                                🏪 ${escapeHTML(food.store)}
-                            </p>
+                            </div>
 
+                            <div class="food-meta">
 
-                            <p>
-                                📍 ${escapeHTML(food.region)}
-                                · ${escapeHTML(food.category)}
-                            </p>
+                                ${icons.location}
+                                ${escapeHTML(food.region)}
+                                &middot;
+                                ${escapeHTML(food.category)}
 
+                            </div>
 
-                            <p>
-                                🕒 ${escapeHTML(food.pickup)}
-                            </p>
+                            <div class="food-meta">
 
+                                ${icons.clock}
+                                ${escapeHTML(food.pickup)}
 
-                            <p>
-                                🌱 Estimated weight:
-                                ${Number(food.weight).toFixed(2)}
-                                kg per item
-                            </p>
+                            </div>
 
+                            <div class="expiry-info">
+
+                                <span class="expiry-label">
+                                    Expiration Date
+                                </span>
+
+                                <div class="expiry-date ${getExpiryClass(food)}">
+
+                                    ${escapeHTML(
+                                        formatExpiration(food.expirationDate)
+                                    )}
+
+                                </div>
+
+                            </div>
+
+                            <details class="safety-details">
+
+                                <summary>
+                                    Food Safety &amp; Ingredients
+                                </summary>
+
+                                <div class="safety-information">
+
+                                    <div class="safety-row">
+
+                                        <strong>Allergens</strong>
+
+                                        <p>
+                                            ${escapeHTML(
+                                                getAllergenInformation(food)
+                                            )}
+                                        </p>
+
+                                    </div>
+
+                                    <div class="safety-row">
+
+                                        <strong>Food Source</strong>
+
+                                        <p>
+                                            ${escapeHTML(
+                                                food.source ||
+                                                "Not provided - ask the merchant"
+                                            )}
+                                        </p>
+
+                                    </div>
+
+                                    <div class="safety-row">
+
+                                        <strong>Storage Instructions</strong>
+
+                                        <p>
+                                            ${escapeHTML(
+                                                food.storage ||
+                                                "Ask the merchant"
+                                            )}
+                                        </p>
+
+                                    </div>
+
+                                    ${food.demo ? `
+                                        <div class="demo-note">
+                                            Sample information for demonstration only.
+                                        </div>
+                                    ` : ""}
+
+                                </div>
+
+                            </details>
 
                             <div class="price-row">
 
                                 <span class="price">
-
                                     ${formatMoney(food.price)}
-
                                 </span>
-
 
                                 <span class="original-price">
-
-                                    ${formatMoney(
-                                        food.originalPrice
-                                    )}
-
+                                    ${formatMoney(food.originalPrice)}
                                 </span>
 
-
                                 <span class="discount-badge">
-
-                                    ${discount}% OFF
-
+                                    ${getDiscount(food)}% OFF
                                 </span>
 
                             </div>
 
-
                             <p class="saving-note">
-
-                                You save ${formatMoney(savings)}
-                                per item!
-
+                                You save ${formatMoney(savings)} per item
                             </p>
-
-
-                            ${inCart > 0 ? `
-
-                                <p class="form-note">
-
-                                    ${inCart} already in your cart
-
-                                </p>
-
-                            ` : ""}
-
 
                             <div class="food-actions">
 
                                 <select
                                     class="quantity-select"
-                                    id="quantity-${food.id}"
-                                    aria-label="Quantity"
-                                    ${remaining === 0
-                                        ? "disabled"
-                                        : ""}>
+                                    id="quantity-${id}"
+                                    aria-label="Quantity for ${escapeHTML(food.name)}"
+                                    ${maximumQuantity === 0 ? "disabled" : ""}>
 
-                                    ${remaining > 0
+                                    ${maximumQuantity > 0
                                         ? quantityOptions
-                                        : '<option>0</option>'}
+                                        : '<option value="0">0</option>'}
 
                                 </select>
-
 
                                 <button
                                     type="button"
                                     class="btn btn-primary"
-                                    onclick="addFoodToCart(
-                                        ${Number(food.id)}
-                                    )"
-                                    ${remaining === 0
-                                        ? "disabled"
-                                        : ""}>
+                                    onclick="addToCart(${id})"
+                                    ${maximumQuantity === 0 ? "disabled" : ""}>
 
-                                    ${remaining > 0
+                                    ${maximumQuantity > 0
                                         ? "Add to Cart"
-                                        : "Limit Reached"}
+                                        : "All Added"}
 
                                 </button>
 
@@ -1135,9 +1027,6 @@
 
             }).join("");
 
-
-            // Image Fallback
-
             foodList.querySelectorAll("img").forEach(img => {
 
                 img.addEventListener("error", () => {
@@ -1145,7 +1034,6 @@
                     if (!img.dataset.fallback) {
 
                         img.dataset.fallback = "true";
-
                         img.src = "../bakery.jpg";
 
                     }
@@ -1156,175 +1044,175 @@
 
         }
 
-
-        // Favorites
-
         function toggleFavorite(id) {
 
-            const favorite =
-                db.toggleFavorite(id);
+            db.toggleFavorite(id);
+
+            const favorite = db.isFavorite(id);
+
+            renderFoods();
 
             showToast(
-
                 favorite
-                    ? "Added to your favorites!"
-                    : "Removed from your favorites."
-
+                    ? "Added to favorites."
+                    : "Removed from favorites."
             );
-
-            filterFoods();
 
         }
 
+        function addToCart(id) {
 
-        // Add to Cart
+            const food = db.getFood(id);
 
-        function addFoodToCart(id) {
+            if (!food || !db.isAvailable(food)) {
 
-            const quantitySelect =
-                document.getElementById(
-                    "quantity-" + id
-                );
+                showToast("This item is no longer available.");
 
-            const quantity =
-                Number(quantitySelect.value);
+                refreshPage();
 
-            const result =
-                db.addToCart(id, quantity);
+                return;
+
+            }
+
+            const select =
+                document.getElementById("quantity-" + id);
+
+            const quantity = Number(select?.value || 1);
+
+            if (!Number.isInteger(quantity) || quantity < 1) {
+                return;
+            }
+
+            const result = db.addToCart(id, quantity);
 
             showToast(
-                result.message,
-                !result.success
+                result.message ||
+                (result.success
+                    ? "Added to cart."
+                    : "Unable to add this item.")
             );
 
             updateCartCount();
-
-            filterFoods();
+            renderFoods();
 
         }
 
-
-        // Clear Filters
-
-        function clearFilters() {
+        function resetFilters() {
 
             searchInput.value = "";
-
             regionFilter.value = "";
-
             categoryFilter.value = "";
-
             priceFilter.value = "";
-
             sortFilter.value = "default";
 
-            filterFoods();
+            renderFoods();
 
         }
-
-
-        // Toast Notification
 
         let toastTimer;
 
-        function showToast(message, isError = false) {
+        function showToast(message) {
 
-            const existing =
-                document.querySelector(".toast");
+            const existing = document.querySelector(".toast");
 
             if (existing) {
-
                 existing.remove();
-
             }
 
             clearTimeout(toastTimer);
 
-            const toast =
-                document.createElement("div");
+            const toast = document.createElement("div");
 
             toast.className = "toast";
-
             toast.setAttribute("role", "status");
-
             toast.textContent = message;
-
-            if (isError) {
-
-                toast.style.background = "#b74b45";
-
-            }
 
             document.body.appendChild(toast);
 
             toastTimer = setTimeout(() => {
-
                 toast.remove();
-
             }, 3000);
 
         }
 
-
-        // Event Listeners
-
-        searchInput.addEventListener(
-            "input",
-            filterFoods
-        );
-
-        regionFilter.addEventListener(
-            "change",
-            filterFoods
-        );
-
-        categoryFilter.addEventListener(
-            "change",
-            filterFoods
-        );
-
-        priceFilter.addEventListener(
-            "change",
-            filterFoods
-        );
-
-        sortFilter.addEventListener(
-            "change",
-            filterFoods
-        );
-
-        document.getElementById(
-            "resetFilters"
-        ).addEventListener(
-            "click",
-            clearFilters
-        );
-
-
-        // Refresh Shared Data
-
         function refreshPage() {
 
-            updateFilterOptions();
-
             updateCartCount();
-
-            filterFoods();
+            updateFilterOptions();
+            renderFoods();
 
         }
 
-        window.addEventListener(
-            "storage",
-            refreshPage
-        );
+        searchInput.addEventListener("input", renderFoods);
 
-        window.addEventListener(
-            "pageshow",
-            refreshPage
-        );
+        [
+            regionFilter,
+            categoryFilter,
+            priceFilter,
+            sortFilter
+        ].forEach(element => {
 
+            element.addEventListener("change", renderFoods);
 
-        // Initialize Page
+        });
+
+        document.getElementById("resetFilters")
+            .addEventListener("click", resetFilters);
+
+        window.addEventListener("storage", refreshPage);
+        window.addEventListener("pageshow", refreshPage);
+
+        document.addEventListener("visibilitychange", () => {
+
+            if (!document.hidden) {
+                refreshPage();
+            }
+
+        });
+
+        // Refresh when a listing passes its expiration time.
+
+        setInterval(() => {
+
+            if (!document.hidden) {
+
+                const availableCount =
+                    db.getAvailableFoods().length;
+
+                const expiredCards = Array.from(
+                    foodList.querySelectorAll(".food-card")
+                ).some(card => {
+
+                    const button =
+                        card.querySelector(".favorite-btn");
+
+                    const action =
+                        button?.getAttribute("onclick") || "";
+
+                    const match = action.match(/\d+/);
+
+                    if (!match) return false;
+
+                    const food = db.getFood(Number(match[0]));
+
+                    return !food || !db.isAvailable(food);
+
+                });
+
+                if (availableCount !== lastAvailableCount || expiredCards) {
+
+                    lastAvailableCount = availableCount;
+
+                    refreshPage();
+
+                }
+
+            }
+
+        }, 30000);
+
+        let lastAvailableCount =
+            db.getAvailableFoods().length;
 
         refreshPage();
 
