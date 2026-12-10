@@ -5,30 +5,62 @@
 }
 
 .stat-card {
-    padding: 24px !important;
-    border-radius: 8px !important;
+    padding: 24px 26px !important;
+    border-radius: 6px !important;
     box-shadow: none !important;
     background: #ffffff;
+    border: 1px solid #e0e4dc;
+    min-height: auto !important;
 }
 
 .stat-label {
-    font-size: 15px !important;
+    font-size: 16px !important;
+    font-weight: 500;
     color: #687368;
-    margin-bottom: 12px;
+    margin-bottom: 14px !important;
 }
 
 .stat-value {
-    font-size: 32px !important;
+    font-size: 34px !important;
     font-weight: 600;
     color: #304832;
     margin: 0 !important;
+    line-height: 1.3;
 }
 
 .stat-note {
-    font-size: 13px !important;
-    margin-top: 8px;
+    display: none !important;
 }
 
 .stats-grid {
     gap: 16px !important;
+    margin-bottom: 24px !important;
+}
+
+/* Hide empty text elements */
+
+.stat-card p:empty {
+    display: none !important;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1050px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .stat-card {
+        padding: 18px !important;
+    }
+
+    .stat-value {
+        font-size: 26px !important;
+    }
+
+    .stat-label {
+        font-size: 14px !important;
+    }
 }
