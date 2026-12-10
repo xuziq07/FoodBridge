@@ -1,13 +1,16 @@
 /* ========================================
    FoodBridge 3.0
    Shared Data Management System
+   Final Presentation Edition
 ======================================== */
 
 const FoodBridgeDB = (() => {
 
     const DB_KEY = "foodbridge_v2_database";
+    const DB_VERSION = 3;
 
     // Default merchant profiles
+
     const defaultMerchants = [
         {
             id: 1,
@@ -48,6 +51,7 @@ const FoodBridgeDB = (() => {
     }));
 
     // Default food listings
+
     const foodTemplates = [
         [1, 1, "Freshly Baked Bread", "Bakery", 65, 5, 0.25, "green-leaf.jpg"],
         [2, 2, "Assorted Pastries", "Bakery", 90, 4, 0.30, "sweetbread.jpg"],
@@ -62,6 +66,95 @@ const FoodBridgeDB = (() => {
         [11, 6, "Whole Wheat Bread", "Bakery", 85, 6, 0.30, "green-leaf.jpg"],
         [12, 6, "Chocolate Muffin", "Desserts", 75, 5, 0.12, "sweetbread.jpg"]
     ];
+
+    // Food safety information for presentation
+
+    const foodSafetyData = {
+
+        1: {
+            expirationDate: "2026-12-18T20:00:00+08:00",
+            allergens: ["Wheat", "Milk", "Eggs"],
+            allergenInfo: "Contains wheat, milk and eggs.",
+            storage: "Store in a cool, dry place."
+        },
+
+        2: {
+            expirationDate: "2026-12-19T12:00:00+08:00",
+            allergens: ["Wheat", "Milk", "Eggs", "Nuts"],
+            allergenInfo: "Contains wheat, milk, eggs and nuts.",
+            storage: "Keep refrigerated."
+        },
+
+        3: {
+            expirationDate: "2026-12-18T19:00:00+08:00",
+            allergens: ["Soy", "Wheat", "Eggs"],
+            allergenInfo: "Contains soy, wheat and eggs.",
+            storage: "Keep refrigerated. Reheat thoroughly before serving."
+        },
+
+        4: {
+            expirationDate: "2026-12-19T18:00:00+08:00",
+            allergens: ["Wheat", "Milk", "Eggs"],
+            allergenInfo: "Contains wheat, milk and eggs.",
+            storage: "Store in a cool, dry place."
+        },
+
+        5: {
+            expirationDate: "2026-12-18T21:00:00+08:00",
+            allergens: ["Wheat", "Milk", "Eggs"],
+            allergenInfo: "Contains wheat, milk and eggs.",
+            storage: "Keep refrigerated. Serve chilled."
+        },
+
+        6: {
+            expirationDate: "2026-12-18T20:00:00+08:00",
+            allergens: ["Soy", "Wheat"],
+            allergenInfo: "Contains soy and wheat.",
+            storage: "Keep refrigerated. Reheat thoroughly before serving."
+        },
+
+        7: {
+            expirationDate: "2026-12-18T19:30:00+08:00",
+            allergens: ["Soy", "Sesame"],
+            allergenInfo: "Contains soy and sesame.",
+            storage: "Keep refrigerated. Reheat thoroughly before serving."
+        },
+
+        8: {
+            expirationDate: "2026-12-18T21:00:00+08:00",
+            allergens: ["Soy", "Sesame"],
+            allergenInfo: "Contains soy and sesame.",
+            storage: "Keep refrigerated. Serve chilled."
+        },
+
+        9: {
+            expirationDate: "2026-12-18T20:30:00+08:00",
+            allergens: ["Wheat", "Eggs", "Milk"],
+            allergenInfo: "Contains wheat, eggs and milk.",
+            storage: "Keep refrigerated."
+        },
+
+        10: {
+            expirationDate: "2026-12-18T22:00:00+08:00",
+            allergens: [],
+            allergenInfo: "No listed allergens in the sample recipe. Cross-contact is not verified.",
+            storage: "Keep refrigerated. Serve chilled."
+        },
+
+        11: {
+            expirationDate: "2026-12-20T18:00:00+08:00",
+            allergens: ["Wheat"],
+            allergenInfo: "Contains wheat.",
+            storage: "Store in a cool, dry place."
+        },
+
+        12: {
+            expirationDate: "2026-12-21T18:00:00+08:00",
+            allergens: ["Wheat", "Milk", "Eggs", "Soy"],
+            allergenInfo: "Contains wheat, milk, eggs and soy.",
+            storage: "Store in a cool, dry place."
+        }
+    };
 
     const defaultFoods = foodTemplates.map(
         ([id, merchantId, name, category,
@@ -91,28 +184,47 @@ const FoodBridgeDB = (() => {
         }
     );
 
-    // Food safety demonstration data
+    // Demonstration food metadata
+
     function demoMetadata(food) {
 
-        const expiry = new Date();
+        const information = foodSafetyData[food.id];
 
-        expiry.setDate(expiry.getDate() + 1);
-        expiry.setHours(20, 0, 0, 0);
+        if (!information) {
+            return {
+                expirationDate: "",
+                allergens: [],
+                allergenInfo: "Not verified - ask the merchant",
+                storage: "Ask the merchant",
+                source: food.store,
+                demo: true
+            };
+        }
 
         return {
-            expirationDate: expiry.toISOString(),
-            allergens: [],
-            allergenInfo: "Not verified - ask the merchant",
-            storage: "Ask the merchant",
-            source: food.store + " (demo)",
-            demo: true
+            expirationDate: new Date(
+                information.expirationDate
+            ).toISOString(),
+
+            allergens: [...information.allergens],
+
+            allergenInfo: information.allergenInfo,
+
+            storage: information.storage,
+
+            source: food.store,
+
+            demo: true,
+
+            presentationUpdated: true
         };
     }
 
     // Check expiration date
+
     function isExpired(food) {
 
-        if (!food.expirationDate) {
+        if (!food || !food.expirationDate) {
             return false;
         }
 
@@ -123,6 +235,7 @@ const FoodBridgeDB = (() => {
     }
 
     // Check product availability
+
     function isAvailable(food) {
 
         return !!food &&
@@ -133,9 +246,10 @@ const FoodBridgeDB = (() => {
     }
 
     // Upgrade existing database
+
     function migrate(data) {
 
-        if (data.version >= 2) {
+        if (data.version >= DB_VERSION) {
             return data;
         }
 
@@ -177,9 +291,18 @@ const FoodBridgeDB = (() => {
                 });
 
             } else if (
-                food.id <= 3 &&
+                !existing.deleted &&
                 existing.name === food.name &&
-                !existing.expirationDate
+                Number(existing.merchantId) === food.merchantId &&
+                (
+                    existing.demo === true ||
+                    (
+                        Number(data.version || 1) < 2 &&
+                        food.id <= 3 &&
+                        !existing.expirationDate
+                    )
+                ) &&
+                !existing.presentationUpdated
             ) {
 
                 Object.assign(
@@ -189,7 +312,7 @@ const FoodBridgeDB = (() => {
             }
         });
 
-        data.version = 2;
+        data.version = DB_VERSION;
 
         save(data);
 
@@ -197,10 +320,11 @@ const FoodBridgeDB = (() => {
     }
 
     // Create initial database
+
     function createDefaultData() {
 
         return {
-            version: 2,
+            version: DB_VERSION,
 
             foods: defaultFoods.map(food => ({
                 ...food,
@@ -223,6 +347,7 @@ const FoodBridgeDB = (() => {
     }
 
     // Initialize database
+
     function init() {
 
         const storedData = localStorage.getItem(DB_KEY);
@@ -236,9 +361,11 @@ const FoodBridgeDB = (() => {
             return data;
         }
 
+        let data;
+
         try {
 
-            const data = JSON.parse(storedData);
+            data = JSON.parse(storedData);
 
             if (
                 !Array.isArray(data.foods) ||
@@ -250,18 +377,18 @@ const FoodBridgeDB = (() => {
                 throw new Error("Invalid database");
             }
 
-            return migrate(data);
-
         } catch (error) {
 
             console.error(error);
 
-            const data = createDefaultData();
+            const defaultData = createDefaultData();
 
-            save(data);
+            save(defaultData);
 
-            return data;
+            return defaultData;
         }
+
+        return migrate(data);
     }
 
     function save(data) {
@@ -278,6 +405,7 @@ const FoodBridgeDB = (() => {
     }
 
     // Price calculation
+
     function calculatePrice(originalPrice, discount = 70) {
 
         const price = Number(originalPrice);
@@ -294,11 +422,12 @@ const FoodBridgeDB = (() => {
         }
 
         return Math.round(
-            price * (1 - rate / 100)
+            price * (100 - rate) / 100
         );
     }
 
     // Food listings
+
     function getFoods() {
 
         return getData().foods;
@@ -326,10 +455,10 @@ const FoodBridgeDB = (() => {
     }
 
     // Validate food information
+
     function validateFood(food) {
 
         if (!String(food.name || "").trim()) {
-
             throw new Error(
                 "Food name is required."
             );
@@ -339,7 +468,6 @@ const FoodBridgeDB = (() => {
             !Number.isFinite(Number(food.originalPrice)) ||
             Number(food.originalPrice) <= 0
         ) {
-
             throw new Error(
                 "Enter a valid original price."
             );
@@ -349,7 +477,6 @@ const FoodBridgeDB = (() => {
             !Number.isInteger(Number(food.stock)) ||
             Number(food.stock) < 0
         ) {
-
             throw new Error(
                 "Enter a valid stock quantity."
             );
@@ -359,7 +486,6 @@ const FoodBridgeDB = (() => {
             !Number.isFinite(Number(food.weight)) ||
             Number(food.weight) < 0
         ) {
-
             throw new Error(
                 "Enter a valid food weight."
             );
@@ -371,7 +497,6 @@ const FoodBridgeDB = (() => {
                 Date.parse(food.expirationDate)
             )
         ) {
-
             throw new Error(
                 "Enter a valid expiration date."
             );
@@ -379,6 +504,7 @@ const FoodBridgeDB = (() => {
     }
 
     // Add new food
+
     function addFood(food) {
 
         const data = getData();
@@ -390,11 +516,14 @@ const FoodBridgeDB = (() => {
         );
 
         if (!merchant) {
-
             throw new Error("Merchant not found.");
         }
 
         validateFood(food);
+
+        if (isExpired(food)) {
+            throw new Error("Expired food cannot be listed.");
+        }
 
         const discount = Number(food.discount ?? 70);
 
@@ -464,6 +593,7 @@ const FoodBridgeDB = (() => {
     }
 
     // Update food
+
     function updateFood(id, updates) {
 
         const data = getData();
@@ -473,7 +603,6 @@ const FoodBridgeDB = (() => {
         );
 
         if (index === -1) {
-
             return false;
         }
 
@@ -521,6 +650,7 @@ const FoodBridgeDB = (() => {
     }
 
     // Delete food
+
     function deleteFood(id) {
 
         const data = getData();
@@ -532,11 +662,11 @@ const FoodBridgeDB = (() => {
         );
 
         if (!food) {
-
             return false;
         }
 
         // Keep food records for order history
+
         food.active = false;
         food.deleted = true;
 
@@ -554,6 +684,7 @@ const FoodBridgeDB = (() => {
     }
 
     // Favorites
+
     function getFavorites() {
 
         return getData().favorites;
@@ -566,9 +697,8 @@ const FoodBridgeDB = (() => {
         id = Number(id);
 
         if (!data.foods.some(
-            food => food.id === id
+            food => food.id === id && !food.deleted
         )) {
-
             return false;
         }
 
@@ -594,6 +724,7 @@ const FoodBridgeDB = (() => {
     }
 
     // Shopping cart
+
     function getCart() {
 
         const data = getData();
@@ -620,7 +751,6 @@ const FoodBridgeDB = (() => {
             !Number.isInteger(quantity) ||
             quantity < 1
         ) {
-
             return {
                 success: false,
                 message: "Invalid quantity."
@@ -703,7 +833,6 @@ const FoodBridgeDB = (() => {
             !food ||
             !Number.isInteger(quantity)
         ) {
-
             return false;
         }
 
@@ -718,7 +847,6 @@ const FoodBridgeDB = (() => {
             !isAvailable(food) ||
             quantity > food.stock
         ) {
-
             return false;
         }
 
@@ -773,20 +901,16 @@ const FoodBridgeDB = (() => {
         });
 
         return {
-
             total,
-
             originalTotal,
-
             savings: originalTotal - total,
-
             quantity,
-
             waste
         };
     }
 
     // Order management
+
     function createOrder(
         customerName = "Guest Customer"
     ) {
@@ -899,6 +1023,7 @@ const FoodBridgeDB = (() => {
         };
 
         // Deduct inventory
+
         orderItems.forEach(item => {
 
             const food = data.foods.find(
@@ -921,12 +1046,14 @@ const FoodBridgeDB = (() => {
     }
 
     // Get all customer orders
+
     function getOrders() {
 
         return getData().orders;
     }
 
     // Get orders by merchant
+
     function getMerchantOrders(merchantId) {
 
         merchantId = Number(merchantId);
@@ -966,6 +1093,7 @@ const FoodBridgeDB = (() => {
     }
 
     // Update order status
+
     function updateOrderStatus(
         orderId,
         merchantId,
@@ -979,7 +1107,6 @@ const FoodBridgeDB = (() => {
         );
 
         if (!order) {
-
             return false;
         }
 
@@ -1016,7 +1143,6 @@ const FoodBridgeDB = (() => {
                 !transitions[item.status]?.includes(status)
             )
         ) {
-
             return false;
         }
 
@@ -1043,6 +1169,7 @@ const FoodBridgeDB = (() => {
     }
 
     // Customer sustainability impact
+
     function getCustomerImpact() {
 
         const orders = getOrders();
@@ -1057,7 +1184,6 @@ const FoodBridgeDB = (() => {
             order.items.forEach(item => {
 
                 if (item.status !== "Completed") {
-
                     return;
                 }
 
@@ -1084,6 +1210,7 @@ const FoodBridgeDB = (() => {
     }
 
     // Merchant statistics
+
     function getMerchantStats(merchantId) {
 
         const foods = getMerchantFoods(merchantId);
@@ -1102,14 +1229,12 @@ const FoodBridgeDB = (() => {
                     item => item.status === "Pending"
                 )
             ) {
-
                 pendingOrders++;
             }
 
             order.items.forEach(item => {
 
                 if (item.status !== "Completed") {
-
                     return;
                 }
 
@@ -1148,6 +1273,7 @@ const FoodBridgeDB = (() => {
     }
 
     // Merchant profiles
+
     function getMerchants() {
 
         return getData().merchants;
@@ -1172,7 +1298,6 @@ const FoodBridgeDB = (() => {
         if (!data.merchants.some(
             item => item.id === id
         )) {
-
             return false;
         }
 
@@ -1192,7 +1317,6 @@ const FoodBridgeDB = (() => {
         );
 
         if (!merchant) {
-
             return false;
         }
 
@@ -1236,6 +1360,7 @@ const FoodBridgeDB = (() => {
     }
 
     // Reset demonstration data
+
     function resetDatabase() {
 
         const data = createDefaultData();
@@ -1246,6 +1371,7 @@ const FoodBridgeDB = (() => {
     }
 
     // Initialize on page load
+
     init();
 
     return {
@@ -1318,127 +1444,3 @@ const FoodBridgeDB = (() => {
 window.FoodBridgeDB = FoodBridgeDB;
 
 console.log("FoodBridge 3.0 Database Ready!");
-/* ========================================
-   FoodBridge Final Presentation Update
-======================================== */
-
-(() => {
-    const db = window.FoodBridgeDB;
-
-    if (!db) return;
-
-    const demoFoods = [
-        {
-            id: 1,
-            name: "Freshly Baked Bread",
-            expiry: "2026-12-18T20:00:00+08:00",
-            allergens: ["Wheat", "Milk", "Eggs"],
-            storage: "Store in a cool, dry place."
-        },
-        {
-            id: 2,
-            name: "Assorted Pastries",
-            expiry: "2026-12-19T12:00:00+08:00",
-            allergens: ["Wheat", "Milk", "Eggs", "Nuts"],
-            storage: "Keep refrigerated."
-        },
-        {
-            id: 3,
-            name: "Traditional Bento",
-            expiry: "2026-12-18T19:00:00+08:00",
-            allergens: ["Soy", "Wheat", "Eggs"],
-            storage: "Keep refrigerated. Reheat thoroughly before serving."
-        },
-        {
-            id: 4,
-            name: "Butter Croissant",
-            expiry: "2026-12-19T18:00:00+08:00",
-            allergens: ["Wheat", "Milk", "Eggs"],
-            storage: "Store in a cool, dry place."
-        },
-        {
-            id: 5,
-            name: "Fruit Tart",
-            expiry: "2026-12-18T21:00:00+08:00",
-            allergens: ["Wheat", "Milk", "Eggs"],
-            storage: "Keep refrigerated."
-        },
-        {
-            id: 6,
-            name: "Chicken Rice Box",
-            expiry: "2026-12-18T20:00:00+08:00",
-            allergens: ["Soy", "Wheat"],
-            storage: "Keep refrigerated. Reheat thoroughly before serving."
-        },
-        {
-            id: 7,
-            name: "Vegetable Rice Box",
-            expiry: "2026-12-18T19:30:00+08:00",
-            allergens: ["Soy", "Sesame"],
-            storage: "Keep refrigerated."
-        },
-        {
-            id: 8,
-            name: "Mixed Vegetable Salad",
-            expiry: "2026-12-18T21:00:00+08:00",
-            allergens: ["Soy", "Sesame"],
-            storage: "Keep refrigerated. Serve chilled."
-        },
-        {
-            id: 9,
-            name: "Egg Sandwich",
-            expiry: "2026-12-18T20:30:00+08:00",
-            allergens: ["Wheat", "Eggs", "Milk"],
-            storage: "Keep refrigerated."
-        },
-        {
-            id: 10,
-            name: "Fruit Cup",
-            expiry: "2026-12-18T22:00:00+08:00",
-            allergens: [],
-            allergenInfo: "No listed allergens in sample recipe.",
-            storage: "Keep refrigerated. Serve chilled."
-        },
-        {
-            id: 11,
-            name: "Whole Wheat Bread",
-            expiry: "2026-12-20T18:00:00+08:00",
-            allergens: ["Wheat"],
-            storage: "Store in a cool, dry place."
-        },
-        {
-            id: 12,
-            name: "Chocolate Muffin",
-            expiry: "2026-12-21T18:00:00+08:00",
-            allergens: ["Wheat", "Milk", "Eggs", "Soy"],
-            storage: "Store in a cool, dry place."
-        }
-    ];
-
-    demoFoods.forEach(item => {
-        const food = db.getFood(item.id);
-
-        if (
-            !food ||
-            food.deleted ||
-            food.name !== item.name ||
-            food.demo !== true ||
-            food.presentationUpdated
-        ) {
-            return;
-        }
-
-        db.updateFood(item.id, {
-            expirationDate: new Date(item.expiry).toISOString(),
-            allergens: item.allergens,
-            allergenInfo:
-                item.allergenInfo ||
-                item.allergens.join(", "),
-            storage: item.storage,
-            source: food.store,
-            demo: true,
-            presentationUpdated: true
-        });
-    });
-
-})();
