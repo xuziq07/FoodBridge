@@ -1,10 +1,7 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
@@ -166,6 +163,12 @@
                         </a>
                     </li>
 
+                    <li>
+                        <a href="recipes.html">
+                            Recipes
+                        </a>
+                    </li>
+
                 </ul>
 
             </nav>
@@ -187,7 +190,6 @@
         </div>
 
     </header>
-
 
     <main>
 
@@ -211,7 +213,6 @@
             </div>
 
         </section>
-
 
         <!-- Favorites Section -->
 
@@ -241,7 +242,6 @@
 
             </div>
 
-
             <!-- Statistics -->
 
             <div class="grid-3"
@@ -264,7 +264,6 @@
 
                 </article>
 
-
                 <article class="stat-card">
 
                     <div class="feature-icon">🍽️</div>
@@ -281,7 +280,6 @@
                     </div>
 
                 </article>
-
 
                 <article class="stat-card">
 
@@ -302,7 +300,6 @@
                 </article>
 
             </div>
-
 
             <!-- Sorting and Management -->
 
@@ -357,7 +354,6 @@
 
             </div>
 
-
             <!-- Favorite Food Cards -->
 
             <div class="food-grid"
@@ -368,7 +364,6 @@
             </div>
 
         </section>
-
 
         <!-- Sustainability Section -->
 
@@ -406,7 +401,6 @@
         </section>
 
     </main>
-
 
     <!-- Footer -->
 
@@ -467,6 +461,10 @@
                             Savings Calculator
                         </a>
 
+                        <a href="recipes.html">
+                            Recipes
+                        </a>
+
                     </div>
 
                 </div>
@@ -515,11 +513,9 @@
 
     </footer>
 
-
     <!-- Shared Database -->
 
     <script src="../database.js"></script>
-
 
     <!-- Favorites Functions -->
 
@@ -535,7 +531,6 @@
 
         const clearButton =
             document.getElementById("clearFavorites");
-
 
         // Utility Functions
 
@@ -554,7 +549,6 @@
 
         }
 
-
         function formatMoney(value) {
 
             return "NT$" +
@@ -562,32 +556,36 @@
 
         }
 
-
         function getImagePath(image) {
 
             const value =
                 String(image || "bakery.jpg");
 
             if (/^https?:\/\//i.test(value)) {
+
                 return value;
+
             }
 
             if (
                 /^data:image\/(png|jpeg|webp|gif);base64,/i
                     .test(value)
             ) {
+
                 return value;
+
             }
 
             return "../" + value.replace(/^\/+/, "");
 
         }
 
-
         function getDiscount(food) {
 
             if (food.originalPrice <= 0) {
+
                 return 0;
+
             }
 
             return Math.round(
@@ -597,13 +595,11 @@
 
         }
 
-
         function isAvailable(food) {
 
-            return food.active && food.stock > 0;
+            return db.isAvailable(food);
 
         }
-
 
         // Update Cart Counter
 
@@ -615,7 +611,6 @@
                 db.getCartTotals().quantity;
 
         }
-
 
         // Retrieve Saved Food
 
@@ -638,7 +633,6 @@
                 .reverse();
 
         }
-
 
         // Update Statistics
 
@@ -685,7 +679,6 @@
 
         }
 
-
         // Sort Favorite Food
 
         function sortFoods(foods) {
@@ -700,7 +693,6 @@
 
                     break;
 
-
                 case "price-high":
 
                     foods.sort(
@@ -709,16 +701,15 @@
 
                     break;
 
-
                 case "discount":
 
                     foods.sort(
                         (a, b) =>
-                            getDiscount(b) - getDiscount(a)
+                            getDiscount(b) -
+                            getDiscount(a)
                     );
 
                     break;
-
 
                 case "available":
 
@@ -736,7 +727,6 @@
 
         }
 
-
         // Render Favorites
 
         function displayFavorites() {
@@ -745,7 +735,6 @@
                 sortFoods(getFavoriteFoods());
 
             updateStatistics(foods);
-
 
             // Empty Favorites
 
@@ -781,9 +770,7 @@
 
             }
 
-
             const cart = db.getCart();
-
 
             favoritesList.innerHTML = foods.map(food => {
 
@@ -806,10 +793,8 @@
 
                     : 0;
 
-
                 const savings =
                     food.originalPrice - food.price;
-
 
                 const quantityOptions = Array.from(
 
@@ -826,7 +811,6 @@
                     `
 
                 ).join("");
-
 
                 return `
 
@@ -856,7 +840,6 @@
 
                         </div>
 
-
                         <div class="food-content">
 
                             <span
@@ -872,34 +855,28 @@
 
                             </span>
 
-
                             <h3>
                                 ${escapeHTML(food.name)}
                             </h3>
 
-
                             <p>
                                 🏪 ${escapeHTML(food.store)}
                             </p>
-
 
                             <p>
                                 📍 ${escapeHTML(food.region)}
                                 · ${escapeHTML(food.category)}
                             </p>
 
-
                             <p>
                                 🕒 ${escapeHTML(food.pickup)}
                             </p>
-
 
                             <p>
                                 🌱 Estimated weight:
                                 ${Number(food.weight).toFixed(2)}
                                 kg per item
                             </p>
-
 
                             <div class="price-row">
 
@@ -909,7 +886,6 @@
 
                                 </span>
 
-
                                 <span class="original-price">
 
                                     ${formatMoney(
@@ -917,7 +893,6 @@
                                     )}
 
                                 </span>
-
 
                                 <span class="discount-badge">
 
@@ -927,14 +902,12 @@
 
                             </div>
 
-
                             <p class="saving-note">
 
                                 You save ${formatMoney(savings)}
                                 per item!
 
                             </p>
-
 
                             ${inCart > 0 ? `
 
@@ -945,7 +918,6 @@
                                 </p>
 
                             ` : ""}
-
 
                             <div class="food-actions">
 
@@ -962,7 +934,6 @@
                                         : '<option>0</option>'}
 
                                 </select>
-
 
                                 <button
                                     type="button"
@@ -984,7 +955,6 @@
 
                             </div>
 
-
                             <button
                                 type="button"
                                 class="remove-link"
@@ -1003,7 +973,6 @@
                 `;
 
             }).join("");
-
 
             // Image Fallback
 
@@ -1026,7 +995,6 @@
 
         }
 
-
         // Remove Favorite
 
         function removeFavorite(id) {
@@ -1045,7 +1013,6 @@
 
         }
 
-
         // Clear All Favorites
 
         function clearAllFavorites() {
@@ -1054,7 +1021,9 @@
                 db.getFavorites();
 
             if (favorites.length === 0) {
+
                 return;
+
             }
 
             const confirmed = window.confirm(
@@ -1065,7 +1034,9 @@
             );
 
             if (!confirmed) {
+
                 return;
+
             }
 
             favorites.forEach(id => {
@@ -1086,7 +1057,6 @@
 
         }
 
-
         // Add to Shopping Cart
 
         function addFoodToCart(id) {
@@ -1096,23 +1066,55 @@
                     "quantity-" + id
                 );
 
+            if (!quantitySelect) return;
+
             const quantity =
                 Number(quantitySelect.value);
+
+            const food = db.getFood(id);
+
+            if (!food || !db.isAvailable(food)) {
+
+                showToast(
+                    "This food is no longer available.",
+                    true
+                );
+
+                displayFavorites();
+
+                return;
+
+            }
 
             const result =
                 db.addToCart(id, quantity);
 
-            showToast(
-                result.message,
-                !result.success
-            );
+            if (typeof result === "boolean") {
+
+                showToast(
+                    result
+                        ? "Added to your cart."
+                        : "Unable to add this food to your cart.",
+                    !result
+                );
+
+            } else {
+
+                showToast(
+                    result?.message ||
+                    (result?.success
+                        ? "Added to your cart."
+                        : "Unable to add this food to your cart."),
+                    !result?.success
+                );
+
+            }
 
             updateCartCount();
 
             displayFavorites();
 
         }
-
 
         // Toast Notification
 
@@ -1156,21 +1158,23 @@
 
         }
 
-
         // Event Listeners
 
         sortFilter.addEventListener(
+
             "change",
+
             displayFavorites
+
         );
 
         clearButton.addEventListener(
+
             "click",
+
             clearAllFavorites
+
         );
-
-
-        // Refresh Shared Data
 
         function refreshPage() {
 
@@ -1181,17 +1185,22 @@
         }
 
         window.addEventListener(
+
             "storage",
+
             refreshPage
+
         );
 
         window.addEventListener(
+
             "pageshow",
+
             refreshPage
+
         );
 
-
-        // Initialize
+        // Initialize Page
 
         refreshPage();
 
