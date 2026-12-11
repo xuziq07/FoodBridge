@@ -1,5 +1,5 @@
 /* ========================================
-   FoodBridge 3.0
+   FoodBridge 3.1
    Shared Data Management System
    Final Presentation Edition
 ======================================== */
@@ -7,9 +7,9 @@
 const FoodBridgeDB = (() => {
 
     const DB_KEY = "foodbridge_v2_database";
-    const DB_VERSION = 3;
+    const DB_VERSION = 4;
 
-    // Default merchant profiles
+    // Default merchants
 
     const defaultMerchants = [
         {
@@ -53,21 +53,21 @@ const FoodBridgeDB = (() => {
     // Default food listings
 
     const foodTemplates = [
-        [1, 1, "Freshly Baked Bread", "Bakery", 65, 5, 0.25, "green-leaf.jpg"],
-        [2, 2, "Assorted Pastries", "Bakery", 90, 4, 0.30, "sweetbread.jpg"],
-        [3, 3, "Traditional Bento", "Meals", 110, 5, 0.45, "sunny-bento.jpg"],
-        [4, 1, "Butter Croissant", "Bakery", 80, 6, 0.10, "green-leaf.jpg"],
-        [5, 2, "Fruit Tart", "Desserts", 100, 4, 0.15, "sweetbread.jpg"],
-        [6, 3, "Chicken Rice Box", "Meals", 120, 8, 0.45, "sunny-bento.jpg"],
-        [7, 4, "Vegetable Rice Box", "Meals", 100, 6, 0.40, "bakery.jpg"],
-        [8, 4, "Mixed Vegetable Salad", "Vegetables", 90, 5, 0.25, "bakery.jpg"],
-        [9, 5, "Egg Sandwich", "Meals", 70, 5, 0.20, "bakery.jpg"],
-        [10, 5, "Fruit Cup", "Fruits", 60, 4, 0.20, "bakery.jpg"],
-        [11, 6, "Whole Wheat Bread", "Bakery", 85, 6, 0.30, "green-leaf.jpg"],
-        [12, 6, "Chocolate Muffin", "Desserts", 75, 5, 0.12, "sweetbread.jpg"]
+        [1, 1, "Freshly Baked Bread", "Bakery", 65, 5, 0.25, "bread.jpg"],
+        [2, 2, "Assorted Pastries", "Bakery", 90, 4, 0.30, "pastries.jpg"],
+        [3, 3, "Traditional Bento", "Meals", 110, 5, 0.45, "bento.jpg"],
+        [4, 1, "Butter Croissant", "Bakery", 80, 6, 0.10, "croissant.jpg"],
+        [5, 2, "Fruit Tart", "Desserts", 100, 4, 0.15, "fruit-tart.jpg"],
+        [6, 3, "Chicken Rice Box", "Meals", 120, 8, 0.45, "chicken-rice.jpg"],
+        [7, 4, "Vegetable Rice Box", "Meals", 100, 6, 0.40, "vegetable-rice.jpg"],
+        [8, 4, "Mixed Vegetable Salad", "Vegetables", 90, 5, 0.25, "salad.jpg"],
+        [9, 5, "Egg Sandwich", "Meals", 70, 5, 0.20, "egg-sandwich.jpg"],
+        [10, 5, "Fruit Cup", "Fruits", 60, 4, 0.20, "fruit-cup.jpg"],
+        [11, 6, "Whole Wheat Bread", "Bakery", 85, 6, 0.30, "wheat-bread.jpg"],
+        [12, 6, "Chocolate Muffin", "Desserts", 75, 5, 0.12, "muffin.jpg"]
     ];
 
-    // Food safety information for presentation
+    // Simulated food safety information
 
     const foodSafetyData = {
 
@@ -184,7 +184,7 @@ const FoodBridgeDB = (() => {
         }
     );
 
-    // Demonstration food metadata
+    // Food safety metadata
 
     function demoMetadata(food) {
 
@@ -220,7 +220,7 @@ const FoodBridgeDB = (() => {
         };
     }
 
-    // Check expiration date
+    // Expiration check
 
     function isExpired(food) {
 
@@ -234,7 +234,7 @@ const FoodBridgeDB = (() => {
             time <= Date.now();
     }
 
-    // Check product availability
+    // Availability check
 
     function isAvailable(food) {
 
@@ -245,11 +245,11 @@ const FoodBridgeDB = (() => {
             !isExpired(food);
     }
 
-    // Upgrade existing database
+    // Database migration
 
     function migrate(data) {
 
-        if (data.version >= DB_VERSION) {
+        if (Number(data.version || 1) >= DB_VERSION) {
             return data;
         }
 
@@ -258,9 +258,11 @@ const FoodBridgeDB = (() => {
             if (!data.merchants.some(
                 item => item.id === merchant.id
             )) {
+
                 data.merchants.push({
                     ...merchant
                 });
+
             }
         });
 
@@ -284,32 +286,56 @@ const FoodBridgeDB = (() => {
                 data.foods.push({
                     ...food,
                     ...demoMetadata(food),
+
                     price: calculatePrice(
                         food.originalPrice,
                         food.discount
-                    )
+                    ),
+
+                    imageUpdated: true
                 });
 
-            } else if (
+                return;
+            }
+
+            const matchingDemoFood =
+
                 !existing.deleted &&
+
                 existing.name === food.name &&
+
                 Number(existing.merchantId) === food.merchantId &&
+
                 (
                     existing.demo === true ||
+
                     (
                         Number(data.version || 1) < 2 &&
                         food.id <= 3 &&
                         !existing.expirationDate
                     )
-                ) &&
-                !existing.presentationUpdated
-            ) {
+                );
+
+            if (!matchingDemoFood) {
+                return;
+            }
+
+            // Update presentation information once
+
+            if (!existing.presentationUpdated) {
 
                 Object.assign(
                     existing,
                     demoMetadata(existing)
                 );
+
             }
+
+            // Update product photos
+
+            existing.image = food.image;
+            existing.imageUpdated = true;
+
         });
 
         data.version = DB_VERSION;
@@ -319,20 +345,24 @@ const FoodBridgeDB = (() => {
         return data;
     }
 
-    // Create initial database
+    // Create default database
 
     function createDefaultData() {
 
         return {
+
             version: DB_VERSION,
 
             foods: defaultFoods.map(food => ({
                 ...food,
                 ...demoMetadata(food),
+
                 price: calculatePrice(
                     food.originalPrice,
                     food.discount
-                )
+                ),
+
+                imageUpdated: true
             })),
 
             merchants: defaultMerchants.map(
@@ -426,7 +456,7 @@ const FoodBridgeDB = (() => {
         );
     }
 
-    // Food listings
+    // Food management
 
     function getFoods() {
 
@@ -503,7 +533,7 @@ const FoodBridgeDB = (() => {
         }
     }
 
-    // Add new food
+    // Add food
 
     function addFood(food) {
 
@@ -522,7 +552,9 @@ const FoodBridgeDB = (() => {
         validateFood(food);
 
         if (isExpired(food)) {
-            throw new Error("Expired food cannot be listed.");
+            throw new Error(
+                "Expired food cannot be listed."
+            );
         }
 
         const discount = Number(food.discount ?? 70);
@@ -664,8 +696,6 @@ const FoodBridgeDB = (() => {
         if (!food) {
             return false;
         }
-
-        // Keep food records for order history
 
         food.active = false;
         food.deleted = true;
@@ -909,7 +939,7 @@ const FoodBridgeDB = (() => {
         };
     }
 
-    // Order management
+    // Create order
 
     function createOrder(
         customerName = "Guest Customer"
@@ -1045,14 +1075,14 @@ const FoodBridgeDB = (() => {
         };
     }
 
-    // Get all customer orders
+    // Get customer orders
 
     function getOrders() {
 
         return getData().orders;
     }
 
-    // Get orders by merchant
+    // Get merchant orders
 
     function getMerchantOrders(merchantId) {
 
@@ -1241,7 +1271,8 @@ const FoodBridgeDB = (() => {
                 revenue +=
                     item.price * item.quantity;
 
-                mealsSold += item.quantity;
+                mealsSold +=
+                    item.quantity;
 
                 waste +=
                     item.weight * item.quantity;
@@ -1359,7 +1390,7 @@ const FoodBridgeDB = (() => {
         return true;
     }
 
-    // Reset demonstration data
+    // Reset database
 
     function resetDatabase() {
 
@@ -1443,4 +1474,4 @@ const FoodBridgeDB = (() => {
 
 window.FoodBridgeDB = FoodBridgeDB;
 
-console.log("FoodBridge 3.0 Database Ready!");
+console.log("FoodBridge 3.1 Database Ready!");
