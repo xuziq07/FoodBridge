@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Recipes | FoodBridge</title>
+
+    <link rel="stylesheet" href="../style-v2.css">
+
+    <style>
+
+        .recipe-hero {
+            background: #e8eee4;
+            padding: 60px 0;
+        }
+
+        .recipe-hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .recipe-hero h1 {
+            font-size: clamp(38px, 5vw, 58px);
+            color: #304832;
+            line-height: 1.15;
+            margin: 15px 0 20px;
+        }
+
+        .recipe-hero p {
+            font-size: 18px;
+            line-height: 1.8;
+            max-width: 560px;
+        }
+
+        .recipe-hero-image {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        .recipe-section {
+            padding: 55px 0;
+        }
+
+        .recipe-heading {
+            margin-bottom: 28px;
+        }
+
+        .recipe-heading h2 {
+            margin-bottom: 10px;
+        }
+
+        .recipe-heading p {
+            font-size: 16px;
+            color: #717970;
+        }
+
+        .recipe-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .filter-button {
+            border: 1px solid #cdd6c9;
+            border-radius: 6px;
+            background: white;
+            color: #304832;
+            padding: 11px 20px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-button:hover {
+            background: #e8eee4;
+        }
+
+        .filter-button.active {
+            background: #304832;
+            color: white;
+            border-color: #304832;
+        }
+
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .recipe-card {
+            background: white;
+            border: 1px solid #e0e4dc;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: 0.25s;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(48,72,50,.1);
+        }
+
+        .recipe-image {
+            width: 100%;
+            height: 225px;
+            object-fit: cover;
+        }
+
+        .recipe-content {
+            padding: 23px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .recipe-category {
+            color: #61785b;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .recipe-content h3 {
+            color: #304832;
+            font-size: 25px;
+            margin: 10px 0;
+        }
+
+        .recipe-description {
+            font-size: 15px;
+            color: #717970;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .recipe-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding-bottom: 17px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid #e0e4dc;
+            font-size: 14px;
+            color: #52624e;
+        }
+
+        .recipe-meta span {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .recipe-icon {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .recipe-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .recipe-actions .btn {
+            width: 100%;
+            text-align: center;
+        }
+
+        .recipe-tips {
+            background: #e8eee4;
+            padding: 50px 0;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 28px;
+        }
+
+        .tip-item {
+            padding: 10px 20px;
+            border-left: 3px solid #879b7d;
+        }
+
+        .tip-item h3 {
+            font-size: 21px;
+            color: #304832;
+            margin-bottom: 10px;
+        }
+
+        .tip-item p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #52624e;
+        }
+
+        .recipe-safety {
+            padding: 30px 0;
+            color: #717970;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .recipe-safety strong {
+            color: #304832;
+        }
+
+        /* Recipe dialog */
+
+        .recipe-dialog {
+            border: none;
+            border-radius: 14px;
+            width: min(760px, 94vw);
+            max-height: 90vh;
+            padding: 0;
+            background: #ffffff;
+            color: #28332b;
+            overflow-y: auto;
+            margin: auto;
+        }
+
+        .recipe-dialog::backdrop {
+            background: rgba(20,35,23,.65);
+        }
+
+        .dialog-header {
+            position: relative;
+        }
+
+        .dialog-image {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .dialog-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: 50%;
+            background: white;
+            color: #304832;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        .dialog-body {
+            padding: 30px;
+        }
+
+        .dialog-body h2 {
+            font-size: 34px;
+            color: #304832;
+            margin: 10px 0;
+        }
+
+        .dialog-body h3 {
+            font-size: 23px;
+            color: #304832;
+            margin: 25px 0 12px;
+        }
+
+        .dialog-body ul,
+        .dialog-body ol {
+            padding-left: 24px;
+        }
+
+        .dialog-body li {
+            margin-bottom: 10px;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .dialog-tip {
+            background: #e8eee4;
+            border-left: 4px solid #61785b;
+            padding: 18px;
+            margin: 25px 0;
+            line-height: 1.7;
+            border-radius: 4px;
+        }
+
+        .dialog-tip strong {
+            display: block;
+            margin-bottom: 6px;
+            color: #304832;
+        }
+
+        .dialog-shop {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .ingredient-link {
+            display: inline-block;
+            padding: 10px 15px;
+            border: 1px solid #cdd6c9;
+            color: #304832;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+        }
+
+        .ingredient-link:hover {
+            background: #e8eee4;
+        }
+
+        .cart-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .cart-count {
+            background: #304832;
+            color: white;
+            border-radius: 20px;
+            min-width: 22px;
+            height: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        @media (max-width: 1000px) {
+
+            .recipe-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .recipe-hero-grid {
+                gap: 25px;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .recipe-hero {
+                padding: 35px 0;
+            }
+
+            .recipe-hero-grid,
+            .recipe-grid,
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .recipe-hero-image {
+                height: 240px;
+            }
+
+            .recipe-image {
+                height: 230px;
+            }
+
+            .recipe-section {
+                padding: 35px 0;
+            }
+
+            .recipe-filters {
+                gap: 7px;
+            }
+
+            .filter-button {
+                padding: 9px 12px;
+                font-size: 13px;
+            }
+
+            .dialog-body {
+                padding: 22px;
+            }
+
+            .dialog-image {
+                height: 210px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header class="site-header">
+
+        <div class="container navbar">
+
+            <a class="logo" href="../index.html">
+                FoodBridge
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="index.html">Home</a>
+
+                <a href="food.html">Find Food</a>
+
+                <a href="favorites.html">Favorites</a>
+
+                <a href="orders.html">My Orders</a>
+
+                <a href="calculator.html">
+                    Savings Calculator
+                </a>
+
+                <a href="recipes.html" class="active">
+                    Recipes
+                </a>
+
+            </nav>
+
+            <div class="nav-actions">
+
+                <a href="cart.html" class="cart-link">
+
+                    Cart
+
+                    <span class="cart-count"
+                          id="cartCount">0</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+
+        <section class="recipe-hero">
+
+            <div class="container recipe-hero-grid">
+
+                <div>
+
+                    <span class="eyebrow">
+                        COOK SMARTER, WASTE LESS
+                    </span>
+
+                    <h1>
+                        Good food deserves
+                        a second chance.
+                    </h1>
+
+                    <p>
+                        Turn everyday surplus ingredients
+                        into delicious meals. Discover
+                        simple recipes that help you save
+                        money, make the most of your food,
+                        and reduce unnecessary waste.
+                    </p>
+
+                    <a href="#recipes"
+                       class="btn btn-primary"
+                       style="margin-top: 24px;">
+
+                        Explore Recipes
+
+                    </a>
+
+                </div>
+
+                <img
+                    src="../sustainability.jpg"
+                    alt="Sustainable food and fresh ingredients"
+                    class="recipe-hero-image">
+
+            </div>
+
+        </section>
+
+        <!-- Recipes -->
+
+        <section class="recipe-section" id="recipes">
+
+            <div class="container">
+
+                <div class="recipe-heading">
+
+                    <span class="eyebrow">
+                        FROM SURPLUS TO SOMETHING DELICIOUS
+                    </span>
+
+                    <h2>Explore Our Recipes</h2>
+
+                    <p>
+                        Simple ideas for making the most
+                        of the food you already have.
+                    </p>
+
+                </div>
+
+                <div class="recipe-filters">
+
+                    <button
+                        class="filter-button active"
+                        data-category="All"
+                        aria-pressed="true">
+                        All Recipes
+                    </button>
+
+                    <button
+                        class="filter-button"
+                        data-category="Bread"
+                        aria-pressed="false">
+                        Bread
+                    </button>
+
+                    <button
+                        class="filter-button"
+                        data-category="Rice"
+                        aria-pressed="false">
+                        Rice & Meals
+                    </button>
+
+                    <button
+                        class="filter-button"
+                        data-category="Vegetables"
+                        aria-pressed="false">
+                        Vegetables
+                    </button>
+
+                    <button
+                        class="filter-button"
+                        data-category="Fruits"
+                        aria-pressed="false">
+                        Fruits
+                    </button>
+
+                    <button
+                        class="filter-button"
+                        data-category="Desserts"
+                        aria-pressed="false">
+                        Desserts
+                    </button>
+
+                </div>
+
+                <div class="recipe-grid"
+                     id="recipeGrid"></div>
+
+            </div>
+
+        </section>
+
+        <!-- Food waste tips -->
+
+        <section class="recipe-tips">
+
+            <div class="container">
+
+                <span class="eyebrow">
+                    SMALL HABITS, BIG IMPACT
+                </span>
+
+                <h2>Make Every Ingredient Count</h2>
+
+                <div class="tips-grid">
+
+                    <div class="tip-item">
+
+                        <h3>Plan Before You Shop</h3>
+
+                        <p>
+                            Check your refrigerator before
+                            buying more food. Choose
+                            ingredients that can be used
+                            in several different meals.
+                        </p>
+
+                    </div>
+
+                    <div class="tip-item">
+
+                        <h3>Store Food Properly</h3>
+
+                        <p>
+                            Follow storage instructions,
+                            refrigerate perishable food
+                            promptly, and use ingredients
+                            with earlier expiration dates
+                            first.
+                        </p>
+
+                    </div>
+
+                    <div class="tip-item">
+
+                        <h3>Get Creative</h3>
+
+                        <p>
+                            Transform safely stored bread,
+                            rice, fruits, and vegetables
+                            into new meals instead of
+                            throwing them away.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Safety information -->
+
+        <section class="recipe-safety">
+
+            <div class="container">
+
+                <strong>Food Safety Reminder:</strong>
+
+                Always check expiration dates and
+                storage instructions before cooking.
+                Use only properly stored ingredients
+                that are safe to eat. Do not use
+                expired, spoiled, or moldy food.
+
+                Cooking does not make spoiled food safe.
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Recipe dialog -->
+
+    <dialog class="recipe-dialog" id="recipeDialog">
+
+        <div id="dialogContent"></div>
+
+    </dialog>
+
+    <!-- Footer -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div>
+
+                    <h3>FoodBridge</h3>
+
+                    <p>
+                        Connecting good food with
+                        people who need it.
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <h4>Explore</h4>
+
+                    <div class="footer-links">
+
+                        <a href="../index.html">
+                            Main Website
+                        </a>
+
+                        <a href="food.html">
+                            Find Food
+                        </a>
+
+                        <a href="recipes.html">
+                            Recipes
+                        </a>
+
+                        <a href="calculator.html">
+                            Savings Calculator
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div>
+
+                    <h4>Sustainability</h4>
+
+                    <div class="footer-links">
+
+                        <a href="../index.html#mission">
+                            Our Mission
+                        </a>
+
+                        <a href="../index.html#sdgs">
+                            Sustainable Development Goals
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                © 2026 FoodBridge.
+                Educational demonstration project.
+                No real transactions.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="../database.js"></script>
+
+    <script>
+
+        const db = window.FoodBridgeDB;
+
+        const recipes = [
+
+            {
+                id: 1,
+
+                name: "French Toast",
+
+                category: "Bread",
+
+                tags: ["Bread"],
+
+                time: "15 min",
+
+                servings: "2 servings",
+
+                difficulty: "Easy",
+
+                image: "../french-toast.jpg",
+
+                fallback: "../bread.jpg",
+
+                description:
+                    "Give leftover bread a delicious new life with a warm and golden breakfast.",
+
+                ingredients: [
+                    "4 slices of bread",
+                    "2 eggs",
+                    "100 ml milk",
+                    "1 tablespoon sugar",
+                    "1 teaspoon butter",
+                    "Fresh fruit, optional"
+                ],
+
+                instructions: [
+                    "Whisk the eggs, milk, and sugar together in a bowl.",
+                    "Dip each slice of bread into the egg mixture.",
+                    "Heat butter in a frying pan over medium heat.",
+                    "Cook both sides until golden and the egg mixture is fully cooked.",
+                    "Serve warm with fresh fruit if desired."
+                ],
+
+                tip:
+                    "Slightly dry bread absorbs the egg mixture well. Use bread that is still safe to eat and has no signs of mold.",
+
+                products: [
+                    1, 11
+                ]
+            },
+
+            {
+                id: 2,
+
+                name: "Vegetable Fried Rice",
+
+                category: "Rice & Meals",
+
+                tags: ["Rice", "Vegetables"],
+
+                time: "15 min",
+
+                servings: "2 servings",
+
+                difficulty: "Easy",
+
+                image: "../fried-rice.jpg",
+
+                fallback: "../vegetable-rice.jpg",
+
+                description:
+                    "Combine safely stored leftover rice and vegetables into a quick and satisfying meal.",
+
+                ingredients: [
+                    "2 cups cooked rice",
+                    "1 cup chopped vegetables",
+                    "2 eggs",
+                    "1 tablespoon cooking oil",
+                    "1 tablespoon soy sauce",
+                    "Chopped green onions"
+                ],
+
+                instructions: [
+                    "Prepare and chop the vegetables.",
+                    "Heat the oil in a frying pan.",
+                    "Add the eggs and cook until set.",
+                    "Add the vegetables and stir-fry.",
+                    "Add the rice and soy sauce.",
+                    "Stir until the rice is steaming hot throughout."
+                ],
+
+                tip:
+                    "Only use cooked rice that was cooled promptly and stored safely in the refrigerator. Do not use rice left at room temperature for extended periods.",
+
+                products: [
+                    3, 7
+                ]
+            },
+
+            {
+                id: 3,
+
+                name: "Fruit Yogurt Parfait",
+
+                category: "Fruits",
+
+                tags: ["Fruits", "Desserts"],
+
+                time: "5 min",
+
+                servings: "1 serving",
+
+                difficulty: "Easy",
+
+                image: "../fruit-parfait.jpg",
+
+                fallback: "../fruit-cup.jpg",
+
+                description:
+                    "Layer fresh fruit with creamy yogurt for a simple breakfast or afternoon snack.",
+
+                ingredients: [
+                    "1 cup fresh fruit",
+                    "150 g plain yogurt",
+                    "2 tablespoons granola",
+                    "1 teaspoon honey, optional"
+                ],
+
+                instructions: [
+                    "Prepare and cut the fresh fruit.",
+                    "Add a layer of yogurt to a glass.",
+                    "Add a layer of fruit.",
+                    "Repeat the layers.",
+                    "Top with granola and serve immediately."
+                ],
+
+                tip:
+                    "Use ripe fruit before it spoils. Avoid using fruit with signs of mold or spoilage.",
+
+                products: [
+                    10
+                ]
+            },
+
+            {
+                id: 4,
+
+                name: "Croissant Sandwich",
+
+                category: "Bread",
+
+                tags: ["Bread", "Vegetables"],
+
+                time: "10 min",
+
+                servings: "1 serving",
+
+                difficulty: "Easy",
+
+                image: "../croissant-sandwich.jpg",
+
+                fallback: "../croissant.jpg",
+
+                description:
+                    "Transform a buttery croissant into a fresh and satisfying lunch.",
+
+                ingredients: [
+                    "1 butter croissant",
+                    "2 lettuce leaves",
+                    "2 slices of tomato",
+                    "1 slice of cheese",
+                    "1 fully cooked egg"
+                ],
+
+                instructions: [
+                    "Slice the croissant horizontally.",
+                    "Warm it briefly in an oven if desired.",
+                    "Wash and prepare the vegetables.",
+                    "Add lettuce, tomato, cheese, and the cooked egg.",
+                    "Close the sandwich and serve."
+                ],
+
+                tip:
+                    "Turn surplus bakery products into a complete meal by adding vegetables and a source of protein.",
+
+                products: [
+                    4, 8
+                ]
+            },
+
+            {
+                id: 5,
+
+                name: "Crunchy Bread Salad",
+
+                category: "Vegetables",
+
+                tags: ["Vegetables", "Bread"],
+
+                time: "15 min",
+
+                servings: "2 servings",
+
+                difficulty: "Easy",
+
+                image: "../bread-salad.jpg",
+
+                fallback: "../salad.jpg",
+
+                description:
+                    "Add homemade crunchy croutons to a fresh vegetable salad for extra texture.",
+
+                ingredients: [
+                    "2 slices of bread",
+                    "2 cups mixed vegetables",
+                    "1 tablespoon olive oil",
+                    "1 teaspoon lemon juice",
+                    "Salt and pepper"
+                ],
+
+                instructions: [
+                    "Cut the bread into small cubes.",
+                    "Toss the bread cubes with olive oil.",
+                    "Toast them in a pan until crisp.",
+                    "Wash and prepare the vegetables.",
+                    "Combine the vegetables and croutons.",
+                    "Season with lemon juice, salt, and pepper."
+                ],
+
+                tip:
+                    "Homemade croutons are a simple way to use slightly dry bread that is still safe to eat.",
+
+                products: [
+                    1, 8, 11
+                ]
+            },
+
+            {
+                id: 6,
+
+                name: "Bread Pudding",
+
+                category: "Desserts",
+
+                tags: ["Desserts", "Bread"],
+
+                time: "40 min",
+
+                servings: "3 servings",
+
+                difficulty: "Easy",
+
+                image: "../bread-pudding.jpg",
+
+                fallback: "../bread.jpg",
+
+                description:
+                    "Make a comforting dessert using surplus bread and a few everyday ingredients.",
+
+                ingredients: [
+                    "4 slices of bread",
+                    "250 ml milk",
+                    "2 eggs",
+                    "2 tablespoons sugar",
+                    "1 teaspoon vanilla extract",
+                    "1 teaspoon butter"
+                ],
+
+                instructions: [
+                    "Preheat the oven to 180°C.",
+                    "Cut the bread into small pieces.",
+                    "Grease a baking dish with butter.",
+                    "Mix the milk, eggs, sugar, and vanilla.",
+                    "Pour the mixture over the bread.",
+                    "Bake for approximately 25–35 minutes until the custard is set and the center reaches 71°C."
+                ],
+
+                tip:
+                    "Bread pudding is a useful way to transform surplus bread into a dessert instead of letting it go to waste.",
+
+                products: [
+                    1, 11
+                ]
+            }
+
+        ];
+
+        const clockIcon = `
+            <svg class="recipe-icon"
+                 viewBox="0 0 24 24">
+
+                <circle cx="12" cy="12" r="9"></circle>
+
+                <path d="M12 7v5l3 2"></path>
+
+            </svg>
+        `;
+
+        const servingIcon = `
+            <svg class="recipe-icon"
+                 viewBox="0 0 24 24">
+
+                <path d="M3 13h18"></path>
+
+                <path d="M5 13a7 7 0 0 1 14 0"></path>
+
+                <path d="M12 4v2"></path>
+
+                <path d="M4 17h16"></path>
+
+            </svg>
+        `;
+
+        function escapeHTML(value) {
+
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+
+        }
+
+        function updateCartCount() {
+
+            if (!db) return;
+
+            document.getElementById(
+                "cartCount"
+            ).textContent =
+                db.getCartTotals().quantity;
+
+        }
+
+        function renderRecipes(category = "All") {
+
+            const grid =
+                document.getElementById("recipeGrid");
+
+            const filtered = recipes.filter(recipe =>
+
+                category === "All" ||
+                recipe.tags.includes(category)
+
+            );
+
+            grid.innerHTML = filtered.map(recipe => `
+
+                <article class="recipe-card">
+
+                    <img
+                        src="${recipe.image}"
+                        alt="${escapeHTML(recipe.name)}"
+                        class="recipe-image"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='${recipe.fallback}';">
+
+                    <div class="recipe-content">
+
+                        <span class="recipe-category">
+
+                            ${recipe.category}
+
+                        </span>
+
+                        <h3>${recipe.name}</h3>
+
+                        <p class="recipe-description">
+
+                            ${recipe.description}
+
+                        </p>
+
+                        <div class="recipe-meta">
+
+                            <span>
+
+                                ${clockIcon}
+                                ${recipe.time}
+
+                            </span>
+
+                            <span>
+
+                                ${servingIcon}
+                                ${recipe.servings}
+
+                            </span>
+
+                        </div>
+
+                        <div class="recipe-actions">
+
+                            <button
+                                class="btn btn-primary"
+                                onclick="openRecipe(${recipe.id})">
+
+                                View Recipe
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            `).join("");
+
+        }
+
+        function openRecipe(id) {
+
+            const recipe = recipes.find(
+                item => item.id === id
+            );
+
+            if (!recipe) return;
+
+            const dialog =
+                document.getElementById("recipeDialog");
+
+            const relatedProducts = recipe.products
+                .map(id => db ? db.getFood(id) : null)
+                .filter(food =>
+                    food && db.isAvailable(food)
+                );
+
+            const productLinks = relatedProducts.map(food => `
+
+                <a href="food.html?search=${encodeURIComponent(food.name)}"
+                   class="ingredient-link">
+
+                    ${escapeHTML(food.name)}
+                    · NT$${food.price}
+
+                </a>
+
+            `).join("");
+
+            document.getElementById(
+                "dialogContent"
+            ).innerHTML = `
+
+                <div class="dialog-header">
+
+                    <img
+                        src="${recipe.image}"
+                        alt="${escapeHTML(recipe.name)}"
+                        class="dialog-image"
+                        onerror="this.onerror=null;this.src='${recipe.fallback}';">
+
+                    <button
+                        class="dialog-close"
+                        aria-label="Close recipe"
+                        onclick="closeRecipe()">
+
+                        &times;
+
+                    </button>
+
+                </div>
+
+                <div class="dialog-body">
+
+                    <span class="recipe-category">
+
+                        ${recipe.category}
+
+                    </span>
+
+                    <h2>${recipe.name}</h2>
+
+                    <div class="recipe-meta">
+
+                        <span>
+
+                            ${clockIcon}
+                            ${recipe.time}
+
+                        </span>
+
+                        <span>
+
+                            ${servingIcon}
+                            ${recipe.servings}
+
+                        </span>
+
+                        <span>${recipe.difficulty}</span>
+
+                    </div>
+
+                    <p>${recipe.description}</p>
+
+                    <h3>Ingredients</h3>
+
+                    <ul>
+
+                        ${recipe.ingredients.map(
+                            item => `<li>${item}</li>`
+                        ).join("")}
+
+                    </ul>
+
+                    <h3>Cooking Instructions</h3>
+
+                    <ol>
+
+                        ${recipe.instructions.map(
+                            step => `<li>${step}</li>`
+                        ).join("")}
+
+                    </ol>
+
+                    <div class="dialog-tip">
+
+                        <strong>Food Waste Tip</strong>
+
+                        ${recipe.tip}
+
+                    </div>
+
+                    <h3>Shop Ingredients</h3>
+
+                    <p>
+                        Discover related surplus food
+                        available on FoodBridge.
+                    </p>
+
+                    <div class="dialog-shop">
+
+                        ${productLinks ||
+                            "<p>No related products are currently available.</p>"
+                        }
+
+                    </div>
+
+                    <a
+                        href="food.html"
+                        class="btn btn-primary"
+                        style="margin-top: 25px;">
+
+                        Browse All Food
+
+                    </a>
+
+                </div>
+
+            `;
+
+            dialog.showModal();
+
+        }
+
+        function closeRecipe() {
+
+            document.getElementById(
+                "recipeDialog"
+            ).close();
+
+        }
+
+        document.querySelectorAll(
+            ".filter-button"
+        ).forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                document.querySelectorAll(
+                    ".filter-button"
+                ).forEach(item => {
+
+                    item.classList.remove("active");
+
+                    item.setAttribute(
+                        "aria-pressed", "false"
+                    );
+
+                });
+
+                button.classList.add("active");
+
+                button.setAttribute(
+                    "aria-pressed", "true"
+                );
+
+                renderRecipes(
+                    button.dataset.category
+                );
+
+            });
+
+        });
+
+        document.getElementById(
+            "recipeDialog"
+        ).addEventListener("click", event => {
+
+            if (event.target === event.currentTarget) {
+
+                closeRecipe();
+
+            }
+
+        });
+
+        window.addEventListener(
+            "storage", updateCartCount
+        );
+
+        window.addEventListener(
+            "pageshow", updateCartCount
+        );
+
+        renderRecipes();
+
+        updateCartCount();
+
+    </script>
+
+</body>
+</html>
