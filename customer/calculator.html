@@ -1,10 +1,7 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
@@ -369,6 +366,12 @@
                         </a>
                     </li>
 
+                    <li>
+                        <a href="recipes.html">
+                            Recipes
+                        </a>
+                    </li>
+
                 </ul>
 
             </nav>
@@ -390,7 +393,6 @@
         </div>
 
     </header>
-
 
     <main>
 
@@ -416,7 +418,6 @@
 
         </section>
 
-
         <!-- Calculator -->
 
         <section class="container"
@@ -436,7 +437,6 @@
                         to estimate your potential savings.
 
                     </p>
-
 
                     <div class="calculator-field">
 
@@ -462,7 +462,6 @@
                         </p>
 
                     </div>
-
 
                     <div class="calculator-field">
 
@@ -508,7 +507,6 @@
 
                     </div>
 
-
                     <div class="calculator-field">
 
                         <div class="range-heading">
@@ -553,7 +551,6 @@
 
                     </div>
 
-
                     <!-- FoodBridge Pricing -->
 
                     <div class="discount-information">
@@ -570,7 +567,6 @@
                         </p>
 
                     </div>
-
 
                     <div class="calculator-actions">
 
@@ -595,7 +591,6 @@
                     </div>
 
                 </div>
-
 
                 <!-- Calculation Results -->
 
@@ -624,7 +619,6 @@
 
                     </div>
 
-
                     <div class="result-grid">
 
                         <article class="result-card">
@@ -639,7 +633,6 @@
 
                         </article>
 
-
                         <article class="result-card">
 
                             <p>Savings per Meal</p>
@@ -652,7 +645,6 @@
 
                         </article>
 
-
                         <article class="result-card">
 
                             <p>Weekly Savings</p>
@@ -664,7 +656,6 @@
                             </strong>
 
                         </article>
-
 
                         <article class="result-card">
 
@@ -679,7 +670,6 @@
                         </article>
 
                     </div>
-
 
                     <!-- Spending Comparison -->
 
@@ -721,7 +711,6 @@
 
                         </div>
 
-
                         <div class="chart-row">
 
                             <div class="chart-label">
@@ -749,7 +738,6 @@
 
                         </div>
 
-
                         <div class="chart-row">
 
                             <div class="chart-label">
@@ -776,7 +764,6 @@
                             </div>
 
                         </div>
-
 
                         <div class="chart-row">
 
@@ -806,7 +793,6 @@
                         </div>
 
                     </div>
-
 
                     <!-- Environmental Impact -->
 
@@ -848,7 +834,6 @@
 
             </div>
 
-
             <!-- Calculation Assumptions -->
 
             <div class="assumptions">
@@ -858,38 +843,47 @@
                 <ul>
 
                     <li>
+
                         FoodBridge prices are estimated at
                         30% of the original meal price,
                         rounded to the nearest NT dollar.
+
                     </li>
 
                     <li>
+
                         Annual estimates assume 52 weeks.
+
                     </li>
 
                     <li>
+
                         Average monthly estimates are
                         calculated by dividing annual
                         totals by 12.
+
                     </li>
 
                     <li>
+
                         Potential food waste avoided is
                         estimated using the number of
                         surplus meals and their assumed
                         average weight.
+
                     </li>
 
                     <li>
+
                         Results are illustrative estimates,
                         not guaranteed financial savings
                         or measured environmental outcomes.
+
                     </li>
 
                 </ul>
 
             </div>
-
 
             <!-- Actual Reservation Impact -->
 
@@ -910,7 +904,6 @@
                     reservations.
 
                 </p>
-
 
                 <div class="stats-grid">
 
@@ -935,7 +928,6 @@
 
                     </article>
 
-
                     <article class="stat-card">
 
                         <div class="feature-icon">💰</div>
@@ -957,7 +949,6 @@
 
                     </article>
 
-
                     <article class="stat-card">
 
                         <div class="feature-icon">🌱</div>
@@ -978,7 +969,6 @@
                         </div>
 
                     </article>
-
 
                     <article class="stat-card">
 
@@ -1014,7 +1004,6 @@
             </div>
 
         </section>
-
 
         <!-- Sustainability Section -->
 
@@ -1059,7 +1048,6 @@
 
     </main>
 
-
     <!-- Footer -->
 
     <footer class="site-footer">
@@ -1093,7 +1081,6 @@
 
                 </div>
 
-
                 <div>
 
                     <h3>Customer Portal</h3>
@@ -1124,10 +1111,13 @@
                             Savings Calculator
                         </a>
 
+                        <a href="recipes.html">
+                            Recipes
+                        </a>
+
                     </div>
 
                 </div>
-
 
                 <div>
 
@@ -1157,17 +1147,14 @@
 
             </div>
 
-
             <div class="footer-bottom">
 
                 <p>© 2026 FoodBridge.</p>
 
                 <p>
-
                     Educational demonstration project.
                     No real payments or transactions
                     are processed.
-
                 </p>
 
             </div>
@@ -1176,24 +1163,15 @@
 
     </footer>
 
-
     <!-- Shared Database -->
 
     <script src="../database.js"></script>
-
 
     <!-- Calculator Functions -->
 
     <script>
 
         const db = window.FoodBridgeDB;
-
-        const DISCOUNT = 70;
-
-        const WEEKS_PER_YEAR = 52;
-
-        const MONTHS_PER_YEAR = 12;
-
 
         const mealPriceInput =
             document.getElementById("mealPrice");
@@ -1204,191 +1182,166 @@
         const mealWeightInput =
             document.getElementById("mealWeight");
 
+        const periodButtons =
+            document.querySelectorAll(".period-button");
+
+        const DISCOUNT_RATE = 70;
+
+        const WEEKS_PER_YEAR = 52;
 
         let selectedPeriod = "monthly";
 
-        let calculationResults = null;
-
-
-        // Utility Functions
+        // Format Currency
 
         function formatMoney(value) {
 
             return "NT$" +
 
-                Math.round(value).toLocaleString("en-US");
+                Math.round(Number(value) || 0)
+
+                    .toLocaleString("en-US");
 
         }
 
+        // Format Numbers
 
         function formatNumber(value) {
 
-            return Number(value).toLocaleString("en-US");
+            return Number(value || 0)
+
+                .toLocaleString("en-US");
 
         }
 
+        // Update Text
 
         function setText(id, value) {
 
-            document.getElementById(id).textContent = value;
+            const element =
+                document.getElementById(id);
 
-        }
+            if (element) {
 
-
-        // Validate Meal Price
-
-        function getMealPrice() {
-
-            const value = Number(mealPriceInput.value);
-
-            if (!Number.isFinite(value)) {
-
-                return 0;
+                element.textContent = value;
 
             }
 
-            return Math.min(
+        }
+
+        // Read Calculator Inputs
+
+        function getInputs() {
+
+            let originalPrice =
+                Number(mealPriceInput.value);
+
+            if (!Number.isFinite(originalPrice)) {
+
+                originalPrice = 120;
+
+            }
+
+            originalPrice = Math.min(
 
                 10000,
 
-                Math.max(0, Math.round(value))
+                Math.max(1, Math.round(originalPrice))
 
             );
 
-        }
-
-
-        // Calculate Savings
-
-        function calculateSavings() {
-
-            const originalPrice =
-                getMealPrice();
-
             const mealsPerWeek =
-                Number(mealsPerWeekInput.value);
 
-            const mealWeight =
-                Number(mealWeightInput.value);
+                Math.min(
 
+                    21,
 
-            const discountedPrice =
+                    Math.max(
 
-                db.calculatePrice(
+                        1,
 
-                    originalPrice,
+                        Number(mealsPerWeekInput.value) || 5
 
-                    DISCOUNT
+                    )
 
                 );
 
+            const mealWeight =
 
-            const savingsPerMeal =
+                Math.min(
+
+                    1,
+
+                    Math.max(
+
+                        0.1,
+
+                        Number(mealWeightInput.value) || 0.4
+
+                    )
+
+                );
+
+            return {
+
+                originalPrice,
+
+                mealsPerWeek,
+
+                mealWeight
+
+            };
+
+        }
+
+        // Calculate Potential Savings
+
+        function calculateSavings() {
+
+            const {
+
+                originalPrice,
+
+                mealsPerWeek,
+
+                mealWeight
+
+            } = getInputs();
+
+            const discountedPrice =
+
+                Math.round(
+
+                    originalPrice *
+
+                    (100 - DISCOUNT_RATE) / 100
+
+                );
+
+            const savingPerMeal =
 
                 originalPrice - discountedPrice;
 
-
-            // Weekly Results
-
-            const weeklyOriginal =
-
-                originalPrice * mealsPerWeek;
-
-
-            const weeklySpending =
-
-                discountedPrice * mealsPerWeek;
-
-
             const weeklySavings =
 
-                savingsPerMeal * mealsPerWeek;
-
-
-            // Annual Results
-
-            const annualOriginal =
-
-                weeklyOriginal * WEEKS_PER_YEAR;
-
-
-            const annualSpending =
-
-                weeklySpending * WEEKS_PER_YEAR;
-
+                savingPerMeal * mealsPerWeek;
 
             const annualSavings =
 
                 weeklySavings * WEEKS_PER_YEAR;
 
-
-            // Monthly Results
-
-            const monthlyOriginal =
-
-                annualOriginal / MONTHS_PER_YEAR;
-
-
-            const monthlySpending =
-
-                annualSpending / MONTHS_PER_YEAR;
-
-
             const monthlySavings =
 
-                annualSavings / MONTHS_PER_YEAR;
-
-
-            // Estimated Environmental Impact
+                annualSavings / 12;
 
             const annualMeals =
 
                 mealsPerWeek * WEEKS_PER_YEAR;
 
-
             const annualWaste =
 
                 annualMeals * mealWeight;
 
-
-            // Store Results
-
-            calculationResults = {
-
-                weekly: {
-
-                    original: weeklyOriginal,
-
-                    spending: weeklySpending,
-
-                    savings: weeklySavings
-
-                },
-
-                monthly: {
-
-                    original: monthlyOriginal,
-
-                    spending: monthlySpending,
-
-                    savings: monthlySavings
-
-                },
-
-                annual: {
-
-                    original: annualOriginal,
-
-                    spending: annualSpending,
-
-                    savings: annualSavings
-
-                }
-
-            };
-
-
-            // Update Display
+            // Update Input Labels
 
             setText(
 
@@ -1398,7 +1351,6 @@
 
             );
 
-
             setText(
 
                 "weightValue",
@@ -1407,6 +1359,7 @@
 
             );
 
+            // Update Savings Results
 
             setText(
 
@@ -1416,15 +1369,13 @@
 
             );
 
-
             setText(
 
                 "savingPerMeal",
 
-                formatMoney(savingsPerMeal)
+                formatMoney(savingPerMeal)
 
             );
-
 
             setText(
 
@@ -1434,7 +1385,6 @@
 
             );
 
-
             setText(
 
                 "monthlySavings",
@@ -1442,7 +1392,6 @@
                 formatMoney(monthlySavings)
 
             );
-
 
             setText(
 
@@ -1452,6 +1401,7 @@
 
             );
 
+            // Update Environmental Impact
 
             setText(
 
@@ -1461,7 +1411,6 @@
 
             );
 
-
             setText(
 
                 "annualWaste",
@@ -1470,70 +1419,81 @@
 
             );
 
+            // Update Comparison Chart
 
-            updateChart();
+            updateComparisonChart({
+
+                originalPrice,
+
+                discountedPrice,
+
+                mealsPerWeek
+
+            });
 
         }
 
+        // Spending Comparison
 
-        // Update Spending Chart
+        function updateComparisonChart(data) {
 
-        function updateChart() {
+            let multiplier;
 
-            if (!calculationResults) {
+            switch (selectedPeriod) {
 
-                return;
+                case "weekly":
+
+                    multiplier = 1;
+
+                    break;
+
+                case "annual":
+
+                    multiplier = WEEKS_PER_YEAR;
+
+                    break;
+
+                default:
+
+                    multiplier = WEEKS_PER_YEAR / 12;
 
             }
 
+            const originalSpending =
 
-            const results =
+                data.originalPrice *
 
-                calculationResults[selectedPeriod];
+                data.mealsPerWeek *
 
+                multiplier;
 
-            const original = results.original;
+            const foodbridgeSpending =
 
-            const spending = results.spending;
+                data.discountedPrice *
 
-            const savings = results.savings;
+                data.mealsPerWeek *
 
+                multiplier;
 
-            const spendingPercentage =
+            const savings =
 
-                original > 0
-
-                    ? spending / original * 100
-
-                    : 0;
-
-
-            const savingsPercentage =
-
-                original > 0
-
-                    ? savings / original * 100
-
-                    : 0;
-
+                originalSpending - foodbridgeSpending;
 
             setText(
 
                 "originalSpending",
 
-                formatMoney(original)
+                formatMoney(originalSpending)
 
             );
-
 
             setText(
 
                 "foodbridgeSpending",
 
-                formatMoney(spending)
+                formatMoney(foodbridgeSpending)
 
             );
-
 
             setText(
 
@@ -1543,6 +1503,25 @@
 
             );
 
+            const foodbridgePercentage =
+
+                originalSpending > 0
+
+                    ? foodbridgeSpending /
+
+                        originalSpending * 100
+
+                    : 0;
+
+            const savingsPercentage =
+
+                originalSpending > 0
+
+                    ? savings /
+
+                        originalSpending * 100
+
+                    : 0;
 
             document.getElementById(
 
@@ -1550,8 +1529,7 @@
 
             ).style.width =
 
-                original > 0 ? "100%" : "0%";
-
+                originalSpending > 0 ? "100%" : "0%";
 
             document.getElementById(
 
@@ -1559,8 +1537,7 @@
 
             ).style.width =
 
-                spendingPercentage + "%";
-
+                foodbridgePercentage + "%";
 
             document.getElementById(
 
@@ -1572,49 +1549,39 @@
 
         }
 
+        // Change Comparison Period
 
-        // Change Chart Period
-
-        function changePeriod(period) {
+        function selectPeriod(period) {
 
             selectedPeriod = period;
 
+            periodButtons.forEach(button => {
 
-            document.querySelectorAll(
-
-                ".period-button"
-
-            ).forEach(button => {
-
-                const active =
+                const isActive =
 
                     button.dataset.period === period;
-
 
                 button.classList.toggle(
 
                     "active",
 
-                    active
+                    isActive
 
                 );
-
 
                 button.setAttribute(
 
                     "aria-pressed",
 
-                    String(active)
+                    String(isActive)
 
                 );
 
             });
 
-
-            updateChart();
+            calculateSavings();
 
         }
-
 
         // Reset Calculator
 
@@ -1626,80 +1593,75 @@
 
             mealWeightInput.value = 0.4;
 
-
-            changePeriod("monthly");
-
-            calculateSavings();
+            selectPeriod("monthly");
 
         }
-
-
-        // Validate User Input
-
-        function normalizePrice() {
-
-            const value = getMealPrice();
-
-            mealPriceInput.value = Math.max(1, value);
-
-            calculateSavings();
-
-        }
-
 
         // Recorded Customer Impact
 
         function updateActualImpact() {
 
-            const impact = db.getCustomerImpact();
+            if (!db) return;
 
+            try {
 
-            setText(
+                const impact = db.getCustomerImpact();
 
-                "actualMeals",
+                setText(
 
-                formatNumber(impact.meals)
+                    "actualMeals",
 
-            );
+                    formatNumber(impact.meals)
 
+                );
 
-            setText(
+                setText(
 
-                "actualSavings",
+                    "actualSavings",
 
-                formatMoney(impact.savings)
+                    formatMoney(impact.savings)
 
-            );
+                );
 
+                setText(
 
-            setText(
+                    "actualWaste",
 
-                "actualWaste",
+                    Number(impact.waste || 0)
 
-                Number(impact.waste).toFixed(2) + " kg"
+                        .toFixed(2) + " kg"
 
-            );
+                );
 
+                setText(
 
-            setText(
+                    "actualSpending",
 
-                "actualSpending",
+                    formatMoney(impact.spending)
 
-                formatMoney(impact.spending)
+                );
 
-            );
+                setText(
 
+                    "cartCount",
 
-            setText(
+                    db.getCartTotals().quantity
 
-                "cartCount",
+                );
 
-                db.getCartTotals().quantity
+            } catch (error) {
 
-            );
+                console.error(
+
+                    "Unable to load recorded impact.",
+
+                    error
+
+                );
+
+            }
 
         }
-
 
         // Event Listeners
 
@@ -1711,15 +1673,21 @@
 
         );
 
-
         mealPriceInput.addEventListener(
 
             "change",
 
-            normalizePrice
+            () => {
+
+                mealPriceInput.value =
+
+                    getInputs().originalPrice;
+
+                calculateSavings();
+
+            }
 
         );
-
 
         mealsPerWeekInput.addEventListener(
 
@@ -1729,7 +1697,6 @@
 
         );
 
-
         mealWeightInput.addEventListener(
 
             "input",
@@ -1737,7 +1704,6 @@
             calculateSavings
 
         );
-
 
         document.getElementById(
 
@@ -1747,10 +1713,17 @@
 
             "click",
 
-            normalizePrice
+            () => {
+
+                mealPriceInput.value =
+
+                    getInputs().originalPrice;
+
+                calculateSavings();
+
+            }
 
         );
-
 
         document.getElementById(
 
@@ -1764,21 +1737,21 @@
 
         );
 
+        periodButtons.forEach(button => {
 
-        document.querySelectorAll(
+            button.addEventListener(
 
-            ".period-button"
+                "click",
 
-        ).forEach(button => {
+                () => selectPeriod(
 
-            button.addEventListener("click", () => {
+                    button.dataset.period
 
-                changePeriod(button.dataset.period);
+                )
 
-            });
+            );
 
         });
-
 
         window.addEventListener(
 
@@ -1788,7 +1761,6 @@
 
         );
 
-
         window.addEventListener(
 
             "pageshow",
@@ -1797,6 +1769,13 @@
 
         );
 
+        window.addEventListener(
+
+            "focus",
+
+            updateActualImpact
+
+        );
 
         // Initialize Calculator
 
